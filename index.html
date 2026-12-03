@@ -78,6 +78,10 @@ textarea { width: 100%; min-height: 160px; padding: 12px; font: inherit; line-he
 .trend { background: var(--c-warn-bg); border: 1px solid #E8C770; border-radius: var(--r); padding: 16px 20px; margin-bottom: 24px; }
 .trend h2 { margin: 0 0 8px; font-size: 17px; color: var(--c-warn); }
 .trend ol { margin: 0; padding-left: 1.4em; }
+.stars { font-size: 18px; letter-spacing: 1px; color: #D68A00; white-space: nowrap; }
+.stars .off { color: #D8DCE3; }
+.why { margin: 0 0 10px; font-size: 14px; color: var(--c-text-sub); }
+.legend { font-size: 14px; color: var(--c-text-sub); margin: -8px 0 16px; }
 footer { color: var(--c-text-sub); font-size: 14px; padding: 24px 0 40px; border-top: 1px solid var(--c-border); }
 @media (max-width: 480px) { .hero h1 { font-size: 22px; } .btn { flex: 1 1 auto; } }
 </style>
@@ -109,6 +113,18 @@ footer { color: var(--c-text-sub); font-size: 14px; padding: 24px 0 40px; border
       <li>解答例を開くと、図に描くものと図の見本が出ます</li>
     </ul>
   </section>
+  <p class="filter-label">覚える優先度で絞り込む</p>
+  <div class="filter" role="group" aria-label="優先度">
+    <button class="chip" data-s="all" aria-pressed="true">すべて</button>
+    <button class="chip" data-s="3" aria-pressed="false">★★★だけ</button>
+    <button class="chip" data-s="2" aria-pressed="false">★★以上</button>
+  </div>
+  <p class="legend">★★★ 最優先（小テスト(2)の中心）／★★ 次に覚える／★ 余裕があれば。小テスト(2)（第7〜9回）と期末の両方を考えてつけています。</p>
+  <p class="filter-label">並び順</p>
+  <div class="filter" role="group" aria-label="並び順">
+    <button class="chip" data-o="star" aria-pressed="true">覚える順</button>
+    <button class="chip" data-o="no" aria-pressed="false">問題番号順</button>
+  </div>
   <p class="filter-label">種類で絞り込む</p>
   <div class="filter" role="group" aria-label="種類">
     <button class="chip" data-f="all" aria-pressed="true">すべて</button>
@@ -375,6 +391,33 @@ const Q = [
     ans: "pMP_L > w のとき、労働を1単位増やすと収入の増加が費用の増加を上回るので、労働を増やすと利潤が増える。pMP_L < w のときは労働を減らすと利潤が増える。どちらのインセンティブもない pMP_L = w のとき利潤が最大になる。長期では資本も変えられるので、同じ理由で pMP_K = r も成り立つ。2つの式を割ると MP_L/MP_K = w/r となり、技術的限界代替率が相対価格に等しいという費用最小化の条件も満たされる。" }
 ];
 
+/* ---------- 覚える優先度（★3＝最優先） ---------- */
+const STAR = {
+  19: [3, "第8回の中心。代替効果と規模効果の図は、問13・問18の土台になる"],
+  13: [3, "小テスト(1)問1と同じ「逆向き＋用語指定」の形。第8回でいちばん出やすい"],
+  14: [3, "第7回の中心（操業停止点）。最低賃金という政策への当てはめ"],
+  16: [3, "第9回の中心（余剰）。社会全体・企業・国内労働者の3つに分けて書く"],
+  15: [3, "第9回の生産物需要の増加を逆向きにした形"],
+  1: [3, "所得効果と代替効果は期末でも必ず使う。問13の書き方の見本にもなる"],
+  17: [2, "小テスト(1)問2-2と同じ「問題にならない場合」の形"],
+  18: [2, "レンタルコストの変化。代替効果と規模効果が逆向きになる点がポイント"],
+  20: [2, "資料の「自分で考える」。超過需要と余剰の減少"],
+  4: [2, "留保賃金と非労働所得。期末でも出やすい"],
+  5: [2, "非労働所得の増加（所得効果だけ）。政策への当てはめの見本"],
+  2: [2, "物価と予算線の動き。実質賃金の考え方は他の問題でも使う"],
+  12: [2, "生活保護の折れた予算線。第6回の中心で期末に出やすい"],
+  21: [1, "pMP_L = w の理由。答えの一部として書ければ十分"],
+  3: [1, "問2の続き。問2が書ければ書ける"],
+  11: [1, "問2の逆向き。問2が書ければ書ける"],
+  8: [1, "無差別曲線が交わらない証明。流れだけ覚える"],
+  9: [1, "働かない要因。問4・問10と内容が重なる"],
+  10: [1, "留保賃金の応用。問4と内容が重なる"],
+  6: [1, "選好と効用関数の基本。読めばわかる"],
+  7: [1, "機会費用の基本。読めばわかる"]
+};
+const RANK = [19, 13, 14, 16, 15, 1, 17, 18, 20, 4, 5, 2, 12, 21, 3, 11, 8, 9, 10, 6, 7];
+Q.forEach(q => { q.star = STAR[q.no][0]; q.why = STAR[q.no][1]; q.rank = RANK.indexOf(q.no); });
+
 /* ---------- 画面 ---------- */
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -382,7 +425,7 @@ const store = {
 };
 const KEY = "rodo-keizai-ronjutsu-v1";
 const state = store.get(KEY, { text: {}, clear: {} });
-let filter = "all", area = "all";
+let filter = "all", area = "all", star = "all", order = "star";
 const KIND = { real: "本番の小テスト", ex: "授業の演習", pred: "予想問題" };
 
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -391,7 +434,9 @@ function norm(s) { return s.replace(/\s/g, "").replace(/＝/g, "=").replace(/＜
 function render() {
   const list = document.getElementById("list");
   list.innerHTML = "";
-  Q.forEach(q => {
+  const qs = order === "star" ? Q.slice().sort((a, b) => a.rank - b.rank) : Q;
+  qs.forEach(q => {
+    if (star !== "all" && q.star < Number(star)) return;
     if (filter === "todo" && state.clear[q.no]) return;
     if (filter !== "all" && filter !== "todo" && q.kind !== filter) return;
     if (area !== "all" && q.area !== area) return;
@@ -399,8 +444,9 @@ function render() {
     card.className = "card";
     const f = q.fig ? FIG[q.fig] : null;
     card.innerHTML =
-      '<div class="card-head"><span class="qno">問' + q.no + '</span><h2 class="qtitle">' + esc(q.title) + '</h2>' +
+      '<div class="card-head"><span class="stars s' + q.star + '" aria-label="優先度 星' + q.star + 'つ">' + "★".repeat(q.star) + '<span class="off">' + "★".repeat(3 - q.star) + '</span></span><span class="qno">問' + q.no + '</span><h2 class="qtitle">' + esc(q.title) + '</h2>' +
       '<span class="tag ' + q.kind + '">' + KIND[q.kind] + '</span><span class="tag">' + esc(q.src) + (state.clear[q.no] ? "・クリア済み" : "") + '</span></div>' +
+      '<p class="why">優先する理由：' + esc(q.why) + '</p>' +
       '<p class="prompt">' + esc(q.prompt) + '</p>' +
       (q.must.length ? '<p class="must">必ず使う言葉：<b>' + q.must.map(esc).join("、") + '</b></p>' : '') +
       '<label for="t' + q.no + '" hidden>問' + q.no + 'の解答</label>' +
@@ -452,6 +498,16 @@ function check(q, text, card) {
 document.querySelectorAll(".chip[data-f]").forEach(b => b.addEventListener("click", () => {
   filter = b.dataset.f;
   document.querySelectorAll(".chip[data-f]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  render();
+}));
+document.querySelectorAll(".chip[data-s]").forEach(b => b.addEventListener("click", () => {
+  star = b.dataset.s;
+  document.querySelectorAll(".chip[data-s]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  render();
+}));
+document.querySelectorAll(".chip[data-o]").forEach(b => b.addEventListener("click", () => {
+  order = b.dataset.o;
+  document.querySelectorAll(".chip[data-o]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
   render();
 }));
 document.querySelectorAll(".chip[data-r]").forEach(b => b.addEventListener("click", () => {
