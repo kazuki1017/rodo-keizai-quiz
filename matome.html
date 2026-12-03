@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>労働経済学 各回のまとめ</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+:root {
+  --c-key: #0017C1; --c-key-hover: #00118F; --c-key-bg: #E8F1FE;
+  --c-text: #1A1A1A; --c-text-sub: #4D4D4D;
+  --c-bg: #FFFFFF; --c-bg-page: #F4F6FA; --c-bg-sub: #F2F2F2;
+  --c-border: #D8DCE3; --c-success: #197A4B; --c-success-bg: #E6F5EC;
+  --c-error: #CE0000; --c-warn-bg: #FFF7E0; --c-warn: #8A5A00; --c-focus: #FFD43D;
+  --font: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --r: 8px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--c-bg-page); color: var(--c-text); font-family: var(--font); font-size: 16px; line-height: 1.75; letter-spacing: .02em; }
+:focus-visible { outline: 4px solid var(--c-focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--c-text); border-radius: 4px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+.appbar { position: sticky; top: 0; z-index: 10; background: var(--c-key); color: #FFF; }
+.appbar .wrap { height: 60px; display: flex; align-items: center; gap: 12px; }
+.brand { font-weight: 900; font-size: 17px; white-space: nowrap; }
+.nav { display: flex; gap: 4px; }
+.nav a { color: #FFF; text-decoration: none; font-size: 14px; font-weight: 700; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); white-space: nowrap; }
+.nav a[aria-current="page"] { background: #FFF; color: var(--c-key); }
+@media (max-width: 480px) { .brand { display: none; } }
+.hero { background: var(--c-key); color: #FFF; padding: 28px 0 32px; }
+.hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.4; }
+.hero p { margin: 0; opacity: .92; }
+main { padding: 24px 0 64px; }
+.toc { background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--r); padding: 16px 20px; margin-bottom: 24px; }
+.toc h2 { margin: 0 0 8px; font-size: 17px; }
+.toc ol { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 4px; }
+.toc a { color: var(--c-key); font-weight: 700; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc .d { color: var(--c-text-sub); font-size: 14px; font-weight: 400; }
+.flow { background: var(--c-warn-bg); border: 1px solid #E8C770; border-radius: var(--r); padding: 16px 20px; margin-bottom: 24px; }
+.flow h2 { margin: 0 0 8px; font-size: 17px; color: var(--c-warn); }
+.flow ol { margin: 0; padding-left: 1.4em; }
+details.lec { background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--r); margin-bottom: 16px; scroll-margin-top: 72px; }
+details.lec > summary { list-style: none; cursor: pointer; padding: 16px 20px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+details.lec > summary::-webkit-details-marker { display: none; }
+details.lec > summary::after { content: "＋"; margin-left: auto; color: var(--c-key); font-weight: 900; }
+details.lec[open] > summary::after { content: "−"; }
+.no { font-weight: 900; color: var(--c-key); white-space: nowrap; }
+.ttl { font-weight: 700; font-size: 18px; }
+.date { font-size: 13px; color: var(--c-text-sub); }
+.tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--c-bg-sub); color: var(--c-text-sub); }
+.tag.hot { background: var(--c-error); color: #FFF; }
+.body { padding: 0 20px 20px; border-top: 1px solid var(--c-border); }
+.body h3 { font-size: 16px; color: var(--c-key); margin: 18px 0 6px; }
+.lead { margin: 14px 0 0; padding: 12px 14px; background: var(--c-key-bg); border-radius: var(--r); font-weight: 500; }
+.body ul, .body ol { margin: 0; padding-left: 1.3em; }
+.body li { margin: 2px 0; }
+.eq { margin: 6px 0; padding: 10px 14px; background: var(--c-bg-sub); border-radius: var(--r); font-family: "Noto Sans JP", sans-serif; overflow-x: auto; }
+.eq div { overflow-wrap: anywhere; }
+.eq div + div { margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 6px 0; }
+th, td { border: 1px solid var(--c-border); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--c-bg-sub); }
+.tblwrap { overflow-x: auto; }
+.words { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 !important; list-style: none; }
+.words li { font-size: 14px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--c-key); color: var(--c-key); background: #FFF; }
+.point { margin-top: 12px; padding: 12px 14px; border-left: 6px solid var(--c-error); background: #FDEEEE; border-radius: var(--r); }
+.point strong { color: var(--c-error); }
+.qlinks { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 !important; list-style: none; }
+.qlinks a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--c-key); border-radius: var(--r); color: var(--c-key); text-decoration: none; font-weight: 700; font-size: 14px; }
+.qlinks a:hover { background: var(--c-key-bg); }
+.fig { margin: 10px 0 0; background: #FFF; border: 1px solid var(--c-border); border-radius: var(--r); padding: 8px; }
+.fig svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+.fig figcaption { font-size: 13px; color: var(--c-text-sub); text-align: center; margin-top: 4px; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.note { font-size: 14px; color: var(--c-text-sub); }
+.ctrl { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.btn { min-height: 44px; padding: 0 16px; border-radius: var(--r); font: inherit; font-weight: 700; cursor: pointer; border: 1px solid var(--c-key); background: var(--c-bg); color: var(--c-key); }
+footer { color: var(--c-text-sub); font-size: 14px; padding: 24px 0 40px; border-top: 1px solid var(--c-border); }
+</style>
+</head>
+<body>
+<header class="appbar"><div class="wrap"><span class="brand">労働経済学 論述演習</span><nav class="nav"><a href="./">演習</a><a href="matome.html" aria-current="page">各回のまとめ</a></nav></div></header>
+<section class="hero"><div class="wrap">
+  <h1>各回のレジュメまとめ</h1>
+  <p>木2「労働経済学Ⅰ」第1〜9回。各回の結論、式、図、重要語と、その回を使う演習問題へのリンクをまとめています。</p>
+</div></section>
+<main class="wrap">
+  <section class="flow">
+    <h2>授業全体の流れ</h2>
+    <ol>
+      <li><strong>労働供給（第2〜6回）</strong>：個人が「余暇」と「消費」をどう選ぶか → 働く時間が決まる</li>
+      <li><strong>労働需要（第7〜8回）</strong>：企業が利潤最大化で何人雇うかを決める</li>
+      <li><strong>市場の均衡（第9回）</strong>：供給と需要が出会って賃金と雇用が決まり、余剰で良し悪しを判断する</li>
+    </ol>
+  </section>
+
+  <nav class="toc" aria-label="目次">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#l1">第1回 労働経済学とはなにか</a> <span class="d">10/1</span></li>
+      <li><a href="#l2">第2回 経済学の考え方</a> <span class="d">10/8</span></li>
+      <li><a href="#l3">第3回 労働供給(1) 労働時間の決定</a> <span class="d">10/15</span></li>
+      <li><a href="#l4">第4回 労働供給(2) 労働供給を左右する要因</a> <span class="d">10/22</span></li>
+      <li><a href="#l5">第5回 小テスト(1)</a> <span class="d">10/29</span></li>
+      <li><a href="#l6">第6回 生活保護と労働供給</a> <span class="d">11/5</span></li>
+      <li><a href="#l7">第7回 労働需要(1) 短期の労働需要</a> <span class="d">11/19</span></li>
+      <li><a href="#l8">第8回 労働需要(2) 長期の労働需要</a> <span class="d">11/26</span></li>
+      <li><a href="#l9">第9回 労働市場の均衡(1)</a> <span class="d">12/3</span></li>
+    </ol>
+  </nav>
+
+  <div class="ctrl">
+    <button class="btn" id="openAll">すべて開く</button>
+    <button class="btn" id="closeAll">すべて閉じる</button>
+  </div>
+
+  <!-- 第1回 -->
+  <details class="lec" id="l1">
+    <summary><span class="no">第1回</span><span class="ttl">労働経済学とはなにか</span><span class="date">10/1</span></summary>
+    <div class="body">
+      <p class="lead">労働に関係する人や企業の行動と、それに伴う労働問題を、経済学の視点から研究する分野。</p>
+      <h3>要点</h3>
+      <ul>
+        <li>扱う問い：人はいつ働くのか／企業はどう採用するのか／賃金はどう決まるのか／なぜ教育を受けるのか／なぜ失業が起こるのか</li>
+        <li><strong>理論分析</strong>＝行動を単純化したモデルで考える。<strong>実証分析</strong>＝統計など実際の数値で確かめる</li>
+        <li>紹介されたデータ：労働力率（労働力調査）、進学率（学校基本調査）、賃金（賃金構造基本統計調査）</li>
+        <li>女性の年齢階級別労働力率の「M字カーブ」は年々浅くなっている。賃金は年齢とともに上がり、大企業・大卒・男性ほど上がり方が大きい</li>
+      </ul>
+      <h3>重要語</h3>
+      <ul class="words"><li>理論分析</li><li>実証分析</li><li>M字カーブ</li><li>所定内給与額（残業代とボーナスを除く）</li></ul>
+    </div>
+  </details>
+
+  <!-- 第2回 -->
+  <details class="lec" id="l2">
+    <summary><span class="no">第2回</span><span class="ttl">経済学の考え方</span><span class="date">10/8</span></summary>
+    <div class="body">
+      <p class="lead">人は「制約の下で、便益と（機会費用を含む）費用を比べ、最もインセンティブの高い行動を選ぶ」＝合理的意思決定。</p>
+      <h3>要点</h3>
+      <ul>
+        <li><strong>効用</strong>：消費から得る満足度。効用関数 u = u(x₁, x₂)。他を一定とすると、消費量が多いほど効用は高い</li>
+        <li><strong>選好</strong>：a より b を好む ⇔ u(b) &gt; u(a)。無差別なら u(a) = u(b)。推移性があるので全部を一列に並べられる</li>
+        <li><strong>制約</strong>：予算制約（例 100X + 150Y ≤ 300）、時間制約（1日24時間）</li>
+        <li><strong>トレードオフ</strong>：何かを得るには何かをあきらめる</li>
+        <li><strong>機会費用</strong>：選ばなかった行動から得られたはずの利益。経済学の費用＝会計上の費用＋機会費用</li>
+        <li><strong>インセンティブ</strong>：行動を変える要因（値下げで買う、など）</li>
+      </ul>
+      <h3>例</h3>
+      <ul>
+        <li>2万円のスニーカーを買わない ＝ お金がないのではなく「効用 &lt; 費用」</li>
+        <li>大学進学の費用 ＝ 入学金・授業料（会計上の費用）＋ 4年間働けば得られた給与（機会費用）</li>
+      </ul>
+      <h3>重要語</h3>
+      <ul class="words"><li>効用</li><li>選好</li><li>制約</li><li>トレードオフ</li><li>機会費用</li><li>インセンティブ</li><li>合理的意思決定</li></ul>
+      <h3>この回を使う問題</h3>
+      <ul class="qlinks"><li><a href="./#q6">問6 料理の選好関係</a></li><li><a href="./#q7">問7 授業の機会費用</a></li></ul>
+    </div>
+  </details>
+
+  <!-- 第3回 -->
+  <details class="lec" id="l3">
+    <summary><span class="no">第3回</span><span class="ttl">労働供給(1) 労働時間の決定</span><span class="date">10/15</span><span class="tag hot">重要</span></summary>
+    <div class="body">
+      <p class="lead">個人は予算線と無差別曲線が接する点 E で余暇と消費を選び、残りの時間が労働になる。接点では「限界代替率 ＝ 実質賃金 w/p」。</p>
+      <h3>労働力の分類</h3>
+      <ul>
+        <li>労働力率 ＝ 労働力人口 ÷ 15歳以上人口 × 100。労働力人口 ＝ 就業者 ＋ 完全失業者</li>
+        <li>休業者（育休など）は就業者。仕事探しをあきらめた人や専業主婦は非労働力人口</li>
+      </ul>
+      <h3>効用と無差別曲線</h3>
+      <ul>
+        <li>効用関数 u(c, l)（c：消費財、l：余暇）。<strong>限界効用逓減</strong>：増やすほど1単位あたりの効用の増え方が小さくなる</li>
+        <li><strong>限界代替率</strong> MRS ＝ −Δc/Δl ＝ MU_l/MU_c（余暇1時間を消費財何単位と交換してよいか）</li>
+        <li>無差別曲線の4つの特徴：①右下がり ②原点に凸 ③右上ほど効用が高い ④交わらない</li>
+      </ul>
+      <h3>予算線と最適点</h3>
+      <div class="eq">
+        <div>予算制約 pc = wL、時間制約 T = l + L</div>
+        <div>→ pc + wl = wT　→　c = −(w/p)l + (w/p)T</div>
+        <div>最適条件：MU_l / MU_c = w/p　（⇔ MU_l / w = MU_c / p）</div>
+        <div>労働供給 L* = T − l*</div>
+      </div>
+      <ul>
+        <li>w/p ＝ 相対価格（実質賃金）＝ 余暇の限界費用</li>
+        <li>MRS &gt; w/p なら余暇を増やす、MRS &lt; w/p なら余暇を減らす（働く）</li>
+      </ul>
+      <figure class="fig" data-fig="basic"></figure>
+      <h3>重要語</h3>
+      <ul class="words"><li>労働力率</li><li>完全失業者</li><li>限界効用逓減</li><li>無差別曲線</li><li>限界代替率</li><li>予算線</li><li>相対価格（実質賃金）</li><li>端点解</li></ul>
+      <div class="point"><strong>出やすい：</strong>無差別曲線が交わらない証明（特徴③を使う）と、働かない要因（端点で MRS ≥ w/p）。</div>
+      <h3>この回を使う問題</h3>
+      <ul class="qlinks"><li><a href="./#q8">問8 無差別曲線が交わらない証明</a></li><li><a href="./#q9">問9 労働供給を行わない要因</a></li></ul>
+    </div>
+  </details>
+
+  <!-- 第4回 -->
+  <details class="lec" id="l4">
+    <summary><span class="no">第4回</span><span class="ttl">労働供給(2) 労働供給を左右する要因</span><span class="date">10/22</span><span class="tag hot">最重要</span></summary>
+    <div class="body">
+      <p class="lead">非労働所得・賃金・物価が変わると予算線が動き、労働供給が変わる。賃金上昇は「代替効果（労働↑）」と「所得効果（労働↓）」に分かれ、大きい方で増減が決まる。</p>
+      <h3>① 非労働所得 M（図2-1）</h3>
+      <div class="eq"><div>pc = wL + M　→　c = −(w/p)l + (wT + M)/p</div></div>
+      <ul>
+        <li>傾き w/p は同じまま、<strong>M/p だけ上に平行移動</strong></li>
+        <li>余暇↑・消費↑・効用↑、労働↓ ＝ <strong>所得効果</strong>のみ（消費財・余暇は正常財）</li>
+      </ul>
+      <h3>② 賃金の上昇（図2-2）</h3>
+      <ul>
+        <li><strong>代替効果</strong>（E₁→E′）：余暇の限界費用が上がる → 同じ無差別曲線上で余暇↓（労働↑）</li>
+        <li><strong>所得効果</strong>（E′→E₂）：時間あたりの所得が増える → 余暇↑（労働↓）</li>
+        <li>資料の図は代替効果 &gt; 所得効果で労働↑。逆なら労働↓（小テスト(1)問1）</li>
+      </ul>
+      <h3>③ 働かない場合と留保賃金（図2-3）</h3>
+      <ul>
+        <li>非労働所得があると、余暇 l = T の端点 E が最適になることがある（専業主婦（夫）など）</li>
+        <li><strong>留保賃金</strong> w_r：働くかどうかの境界の賃金。端点の MRS ＝ w_r/p。市場賃金 w &lt; w_r なら働かない</li>
+      </ul>
+      <h3>④ 物価の上昇（図2-4）</h3>
+      <ul>
+        <li>M/p → M/p′（実質的な所得↓）と w/p → w/p′（実質賃金↓）。予算線が内側に動き、<strong>効用↓</strong></li>
+        <li>資料の図では所得効果が大きく、消費↓・労働↑</li>
+      </ul>
+      <h3>⑤ 労働供給曲線（図2-5〜2-7）</h3>
+      <ul>
+        <li>個人：低い賃金では右上がり、高い賃金では所得効果が勝って<strong>後方屈曲</strong></li>
+        <li>市場の労働供給曲線：全員の合計。一般に右上がり</li>
+      </ul>
+      <h3>効果の整理</h3>
+      <div class="tblwrap"><table>
+        <tr><th>変化</th><th>余暇への代替効果</th><th>余暇への所得効果</th><th>消費</th><th>効用</th></tr>
+        <tr><td>非労働所得↑</td><td>なし</td><td>増やす</td><td>↑</td><td>↑</td></tr>
+        <tr><td>賃金↑</td><td>減らす</td><td>増やす</td><td>↑</td><td>↑</td></tr>
+        <tr><td>物価↑</td><td>増やす</td><td>減らす</td><td>↓</td><td>↓</td></tr>
+      </table></div>
+      <h3>数値例（u = c×l、T = 24、p = 500）</h3>
+      <div class="eq">
+        <div>l* = (wT + M) / 2w、留保賃金 w_r = M / T</div>
+        <div>w = 1,000：M = 0 → l* = 12、L* = 12 ／ M = 6,000 → l* = 15、L* = 9</div>
+        <div>w = 1,500（M = 6,000）→ l* = 14、L* = 10（代替 −2.75、所得 +1.75）</div>
+      </div>
+      <div class="figs">
+        <figure class="fig" data-fig="nonlabor"></figure>
+        <figure class="fig" data-fig="wage"></figure>
+        <figure class="fig" data-fig="reserve"></figure>
+        <figure class="fig" data-fig="price"></figure>
+        <figure class="fig" data-fig="lsc"></figure>
+      </div>
+      <h3>重要語</h3>
+      <ul class="words"><li>非労働所得</li><li>所得効果（資産効果）</li><li>代替効果</li><li>正常財</li><li>留保賃金</li><li>非労働力化</li><li>後方屈曲</li><li>市場の労働供給曲線</li></ul>
+      <div class="point"><strong>小テスト(1)はここから全問出た：</strong>賃金↑で労働↓（逆向き）、物価上昇、問題にならない条件、結婚で退職、ベーシックインカム。</div>
+      <h3>この回を使う問題</h3>
+      <ul class="qlinks"><li><a href="./#q1">問1 賃金↑で労働↓</a></li><li><a href="./#q2">問2 物価上昇</a></li><li><a href="./#q3">問3 問題にならない場合</a></li><li><a href="./#q4">問4 結婚で退職</a></li><li><a href="./#q5">問5 ベーシックインカム</a></li><li><a href="./#q10">問10 引きこもりと留保賃金</a></li><li><a href="./#q11">問11 物価低下</a></li></ul>
+    </div>
+  </details>
+
+  <!-- 第5回 -->
+  <details class="lec" id="l5">
+    <summary><span class="no">第5回</span><span class="ttl">小テスト(1)</span><span class="date">10/29</span></summary>
+    <div class="body">
+      <p class="lead">範囲は第3・4回。計算問題はなく、全問が記述＋図。</p>
+      <h3>出た問題</h3>
+      <ol>
+        <li>賃金上昇で労働時間が減った（所得効果・代替効果を使う）</li>
+        <li>物価を上昇させる政策の影響（図）／その影響が問題にならない場合</li>
+        <li>結婚を機に仕事を辞めた（非労働所得・留保賃金を使う）</li>
+        <li>ベーシックインカムが労働供給に与える影響</li>
+      </ol>
+      <h3>出題のパターン</h3>
+      <ul>
+        <li>用語の指定（「〜を必ず用いること」）</li>
+        <li>資料の図そのまま／資料の<strong>逆向き</strong>／<strong>問題にならない条件</strong>を考える／資料にない<strong>政策への当てはめ</strong></li>
+      </ul>
+      <h3>問題と解答例</h3>
+      <ul class="qlinks"><li><a href="./#q1">問1</a></li><li><a href="./#q2">問2-1</a></li><li><a href="./#q3">問2-2</a></li><li><a href="./#q4">問3</a></li><li><a href="./#q5">問4</a></li></ul>
+    </div>
+  </details>
+
+  <!-- 第6回 -->
+  <details class="lec" id="l6">
+    <summary><span class="no">第6回</span><span class="ttl">生活保護と労働供給</span><span class="date">11/5</span></summary>
+    <div class="body">
+      <p class="lead">所得が最低生活費 g に満たない分を給付すると、予算線に水平な部分ができ、そこでは働いても手取りが増えない。働くインセンティブが弱まり、労働供給が減る。</p>
+      <p class="note">※ 第6回のレジュメは未入手のため、授業の演習問題からまとめています。</p>
+      <h3>要点</h3>
+      <ul>
+        <li>労働所得 wL &lt; g の範囲では給付で所得が g になる → 予算線は高さ g/p の<strong>水平部分</strong>を持つ折れ線</li>
+        <li>水平部分では、働いて1円増えると給付が1円減る ＝ <strong>実質的な賃金はゼロ</strong></li>
+        <li>水平部分で働く理由はないので、選ぶなら<strong>まったく働かない点</strong>（l = T、c = g/p）</li>
+        <li>所得が g 未満の人と、g を少し上回っていた人の一部が働くのをやめる。賃金が高い人には影響なし</li>
+      </ul>
+      <h3>ベーシックインカムとの違い</h3>
+      <div class="tblwrap"><table>
+        <tr><th></th><th>予算線</th><th>働くインセンティブ</th></tr>
+        <tr><td>ベーシックインカム</td><td>全体が平行移動</td><td>所得効果のみで労働↓</td></tr>
+        <tr><td>生活保護</td><td>水平部分ができる</td><td>水平部分では働く意味がない</td></tr>
+      </table></div>
+      <h3>数値例（u = c×l、T = 24、w = 1,000、p = 500、g = 8,000）</h3>
+      <div class="eq"><div>給付なし：l* = 12、u = 288 ／ 働かない点 (24, 16)：u = 384 → 働くのをやめる</div></div>
+      <figure class="fig" data-fig="welfare"></figure>
+      <h3>この回を使う問題</h3>
+      <ul class="qlinks"><li><a href="./#q12">問12 生活保護と労働供給</a></li></ul>
+    </div>
+  </details>
+
+  <!-- 第7回 -->
+  <details class="lec" id="l7">
+    <summary><span class="no">第7回</span><span class="ttl">労働需要(1) 短期の労働需要</span><span class="date">11/19</span><span class="tag hot">小テスト(2)範囲</span></summary>
+    <div class="body">
+      <p class="lead">短期（資本は固定）の企業は「労働の限界収入 pMP_L ＝ 賃金 w」まで雇う。賃金が操業停止点を超えると赤字になり、生産をやめる。</p>
+      <h3>要点</h3>
+      <ul>
+        <li>企業は利潤最大化：π = pf(L, K) − (wL + rK)（r：レンタルコスト）</li>
+        <li>短期＝資本 K が固定、長期＝労働も資本も変えられる</li>
+        <li>限界生産物 MP_L と平均生産物 AP_L = y/L は、はじめ増え、のちに減る（山形）</li>
+        <li>pMP_L &gt; w なら雇用を増やし、pMP_L &lt; w なら減らす</li>
+        <li>平均収入 AR_L = py/L。w &gt; AR_L だと wL &gt; py で赤字 → 生産しない</li>
+        <li><strong>操業停止点</strong>＝ MR_L と AR_L の交点。<strong>短期の労働需要曲線</strong>＝操業停止点より下の MR_L 曲線（右下がり）</li>
+        <li>生産物の価格 p が上がると MR_L が上がり、労働需要曲線は右へシフト</li>
+      </ul>
+      <div class="eq">
+        <div>利潤最大化：pMP_L = w（限界収入 ＝ 限界費用）</div>
+        <div>生産する条件：w ≤ AR_L = py/L</div>
+      </div>
+      <figure class="fig" data-fig="shortrun"></figure>
+      <h3>重要語</h3>
+      <ul class="words"><li>短期・長期</li><li>レンタルコスト</li><li>限界生産物</li><li>平均生産物</li><li>限界収入</li><li>平均収入</li><li>操業停止点</li><li>短期の労働需要曲線</li></ul>
+      <div class="point"><strong>出やすい：</strong>最低賃金などで賃金が上がって操業をやめる理由を「限界収入」「平均収入」で説明する。</div>
+      <h3>この回を使う問題</h3>
+      <ul class="qlinks"><li><a href="./#q14">問14 最低賃金で操業停止</a></li><li><a href="./#q21">問21 pMP_L = w の理由</a></li></ul>
+    </div>
+  </details>
+
+  <!-- 第8回 -->
+  <details class="lec" id="l8">
+    <summary><span class="no">第8回</span><span class="ttl">労働需要(2) 長期の労働需要</span><span class="date">11/26</span><span class="tag hot">小テスト(2)範囲</span></summary>
+    <div class="body">
+      <p class="lead">長期の企業は、等生産量曲線と等費用線の接点で労働と資本を選ぶ。賃金が上がると「代替効果」と「規模効果」がどちらも労働を減らすので、長期の労働需要曲線は右下がり。</p>
+      <h3>費用最小化</h3>
+      <ul>
+        <li><strong>等生産量曲線</strong>：同じ生産量になる L と K の組み合わせ（右下がり・原点に凸・交わらない）</li>
+        <li><strong>技術的限界代替率</strong> MRTS ＝ −ΔK/ΔL ＝ MP_L / MP_K（逓減する）</li>
+        <li><strong>等費用線</strong>：c̄ = wL + rK → K = −(w/r)L + c̄/r</li>
+      </ul>
+      <div class="eq">
+        <div>最適点：MP_L / MP_K = w/r　（⇔ MP_L / w = MP_K / r）</div>
+        <div>利潤最大化：pMP_L = w、pMP_K = r（割ると費用最小化の条件になる）</div>
+      </div>
+      <h3>賃金上昇の分解</h3>
+      <ul>
+        <li><strong>代替効果</strong>（E₁→E′）：同じ生産量で、割高な労働を資本に置き換える → 労働↓・資本↑</li>
+        <li><strong>規模効果</strong>（E′→E₂）：限界費用が上がり生産量↓ → 労働↓・資本↓</li>
+        <li>労働は必ず減る。資本は2つの効果の大小次第（資料の図では増える）</li>
+      </ul>
+      <h3>ほかの変化</h3>
+      <div class="tblwrap"><table>
+        <tr><th>変化</th><th>代替効果</th><th>規模効果</th><th>労働需要</th></tr>
+        <tr><td>賃金 w↑</td><td>労働↓</td><td>労働↓</td><td>減る（右下がり）</td></tr>
+        <tr><td>生産物価格 p↑</td><td>なし（w/r 不変）</td><td>労働↑</td><td>増える（右シフト）</td></tr>
+        <tr><td>レンタルコスト r↑</td><td>労働↑</td><td>労働↓</td><td>わからない</td></tr>
+      </table></div>
+      <h3>数値例（y = √(LK)、r = 100）</h3>
+      <div class="eq"><div>w = 400, y = 20：L = 10, K = 40 → w = 900：代替で L ≈ 6.67, K = 60 → 規模で（y = 15）L = 5, K = 45</div></div>
+      <figure class="fig" data-fig="iso"></figure>
+      <h3>重要語</h3>
+      <ul class="words"><li>費用最小化</li><li>等生産量曲線</li><li>技術的限界代替率</li><li>等費用線</li><li>代替効果</li><li>規模効果</li><li>長期の労働需要曲線</li></ul>
+      <div class="point"><strong>出やすい：</strong>賃金↑で資本が減る（規模効果＞代替効果）という「逆向き」と、レンタルコスト変化で労働需要が「わからない」理由。</div>
+      <h3>この回を使う問題</h3>
+      <ul class="qlinks"><li><a href="./#q19">問19 右下がりの理由</a></li><li><a href="./#q13">問13 機械を減らした企業</a></li><li><a href="./#q18">問18 機械・AIが安くなる</a></li><li><a href="./#q21">問21 pMP_L = w の理由</a></li></ul>
+    </div>
+  </details>
+
+  <!-- 第9回 -->
+  <details class="lec" id="l9">
+    <summary><span class="no">第9回</span><span class="ttl">労働市場の均衡(1)</span><span class="date">12/3</span><span class="tag hot">小テスト(2)範囲</span></summary>
+    <div class="body">
+      <p class="lead">労働需要曲線と労働供給曲線の交点で賃金と雇用が決まり、そのとき総余剰（生産者余剰＋労働者余剰）が最大になる。</p>
+      <h3>完全競争の条件</h3>
+      <ul><li>①労働の同質性 ②多数の参加者（価格を受け入れる）③情報の完全性 ④参入退出の自由</li></ul>
+      <h3>余剰</h3>
+      <ul>
+        <li>労働需要曲線 w = pMP_L（右下がり）。<strong>生産者余剰</strong>＝需要曲線と賃金の間</li>
+        <li>労働供給曲線 w = p_c MRS（右上がり、余暇の限界価値）。<strong>労働者余剰</strong>＝賃金と供給曲線の間</li>
+        <li>均衡より高い賃金 → 超過供給 → 賃金が下がる。低い賃金 → 超過需要 → 賃金が上がる</li>
+        <li>均衡以外の賃金では雇用が減り、<strong>△CDE だけ総余剰が減る</strong></li>
+      </ul>
+      <h3>市場の変化</h3>
+      <div class="tblwrap"><table>
+        <tr><th>出来事</th><th>動く曲線</th><th>賃金・雇用</th><th>余剰</th></tr>
+        <tr><td>生産物需要↑</td><td>需要曲線が右（規模効果）</td><td>w↑・L↑</td><td>生産者・労働者とも↑</td></tr>
+        <tr><td>外国人労働者の流入</td><td>供給曲線が右</td><td>w↓・L↑</td><td>総余剰↑、生産者↑、国内労働者は↓</td></tr>
+      </table></div>
+      <h3>数値例（需要 w = 100 − L、供給 w = L）</h3>
+      <div class="eq">
+        <div>均衡 L* = 50、w* = 50。生産者余剰 1,250、労働者余剰 1,250、総余剰 2,500</div>
+        <div>w̄ = 60 に固定：雇用 40、総余剰 2,400（△CDE = 100 減）</div>
+      </div>
+      <div class="figs">
+        <figure class="fig" data-fig="eq"></figure>
+        <figure class="fig" data-fig="dshift"></figure>
+        <figure class="fig" data-fig="immig"></figure>
+      </div>
+      <h3>重要語</h3>
+      <ul class="words"><li>完全競争</li><li>均衡賃金</li><li>超過供給・超過需要</li><li>生産者余剰</li><li>労働者余剰</li><li>総余剰</li><li>△CDE</li></ul>
+      <div class="point"><strong>出やすい：</strong>外国人労働者（社会全体・企業・国内労働者に分けて）、製品需要の減少（資料の逆向き）、損が問題にならない条件。</div>
+      <h3>この回を使う問題</h3>
+      <ul class="qlinks"><li><a href="./#q16">問16 外国人労働者</a></li><li><a href="./#q15">問15 製品需要の減少</a></li><li><a href="./#q17">問17 問題にならない場合</a></li><li><a href="./#q20">問20 均衡より低い賃金</a></li></ul>
+    </div>
+  </details>
+</main>
+<footer><div class="wrap">まとめは授業資料をもとに個人の復習用に作ったもので、授業の公式な資料ではありません。</div></footer>
+
+<script src="figs.js"></script>
+<script>
+document.querySelectorAll("figure[data-fig]").forEach(el => {
+  const f = FIG[el.dataset.fig];
+  if (!f) return;
+  const cap = document.createElement("figcaption");
+  cap.textContent = f.cap;
+  el.innerHTML = fig(f);
+  el.appendChild(cap);
+});
+const lecs = document.querySelectorAll("details.lec");
+const KEY = "rodo-keizai-matome-open";
+let opened = [];
+try { opened = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+lecs.forEach(d => {
+  if (opened.includes(d.id)) d.open = true;
+  d.addEventListener("toggle", () => {
+    const ids = [...lecs].filter(x => x.open).map(x => x.id);
+    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+  });
+});
+function openHash() {
+  const el = location.hash && document.querySelector(location.hash);
+  if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+}
+window.addEventListener("hashchange", openHash);
+openHash();
+document.getElementById("openAll").addEventListener("click", () => lecs.forEach(d => d.open = true));
+document.getElementById("closeAll").addEventListener("click", () => lecs.forEach(d => d.open = false));
+</script>
+</body>
+</html>
