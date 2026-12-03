@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>労働経済学 論述演習</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+/* デジタル庁デザインシステム（DADS）を土台にしたスタイル。keieisha-quiz とそろえています。 */
+:root {
+  --c-key: #0017C1; --c-key-hover: #00118F; --c-key-bg: #E8F1FE;
+  --c-text: #1A1A1A; --c-text-sub: #4D4D4D;
+  --c-bg: #FFFFFF; --c-bg-page: #F4F6FA; --c-bg-sub: #F2F2F2;
+  --c-border: #D8DCE3; --c-border-field: #666666;
+  --c-success: #197A4B; --c-success-bg: #E6F5EC; --c-error: #CE0000; --c-error-bg: #FDEEEE;
+  --c-warn-bg: #FFF7E0; --c-warn: #8A5A00;
+  --c-focus: #FFD43D;
+  --font: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --r: 8px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--c-bg-page); color: var(--c-text); font-family: var(--font); font-size: 16px; line-height: 1.7; letter-spacing: .02em; }
+:focus-visible { outline: 4px solid var(--c-focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--c-text); border-radius: 4px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+.appbar { position: sticky; top: 0; z-index: 10; background: var(--c-key); color: #FFF; }
+.appbar .wrap { height: 60px; display: flex; align-items: center; gap: 12px; }
+.brand { font-weight: 900; font-size: 17px; }
+.progress { margin-left: auto; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.hero { background: var(--c-key); color: #FFF; padding: 28px 0 32px; }
+.hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.4; }
+.hero p { margin: 0; opacity: .92; }
+main { padding: 24px 0 64px; }
+.tips { background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--r); padding: 16px 20px; margin-bottom: 24px; }
+.tips h2 { margin: 0 0 8px; font-size: 17px; }
+.tips ul { margin: 0; padding-left: 1.3em; }
+.filter-label { font-size: 14px; font-weight: 700; color: var(--c-text-sub); margin: 0 0 6px; }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--c-key); background: var(--c-bg); color: var(--c-key); font: inherit; font-weight: 700; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--c-key); color: #FFF; }
+.card { background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--r); padding: 20px; margin-bottom: 20px; }
+.card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.qno { font-weight: 900; color: var(--c-key); font-size: 18px; }
+.qtitle { font-weight: 700; font-size: 18px; margin: 0; }
+.tag { font-size: 13px; font-weight: 700; color: var(--c-text-sub); background: var(--c-bg-sub); border-radius: 4px; padding: 2px 8px; }
+.tag.real { color: #FFF; background: var(--c-error); }
+.tag.ex { color: var(--c-key); background: var(--c-key-bg); }
+.prompt { margin: 0 0 10px; padding: 12px 14px; background: var(--c-bg-sub); border-radius: var(--r); }
+.must { margin: 0 0 12px; font-size: 14px; }
+.must b { color: var(--c-error); }
+textarea { width: 100%; min-height: 160px; padding: 12px; font: inherit; line-height: 1.7; border: 1px solid var(--c-border-field); border-radius: var(--r); resize: vertical; }
+.meta { display: flex; justify-content: space-between; font-size: 14px; color: var(--c-text-sub); margin: 6px 0 12px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { min-height: 48px; padding: 0 20px; border-radius: var(--r); font: inherit; font-weight: 700; cursor: pointer; border: 1px solid var(--c-key); }
+.btn-primary { background: var(--c-key); color: #FFF; }
+.btn-primary:hover { background: var(--c-key-hover); }
+.btn-secondary { background: var(--c-bg); color: var(--c-key); }
+.result { margin-top: 14px; padding: 12px 16px; border-radius: var(--r); }
+.result.ok { background: var(--c-success-bg); border-left: 6px solid var(--c-success); }
+.result.ng { background: var(--c-error-bg); border-left: 6px solid var(--c-error); }
+.kw { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding: 0; list-style: none; }
+.kw li { font-size: 14px; padding: 2px 10px; border-radius: 999px; border: 1px solid; }
+.kw .hit { color: var(--c-success); border-color: var(--c-success); background: #FFF; }
+.kw .miss { color: var(--c-error); border-color: var(--c-error); background: #FFF; }
+.answer { margin-top: 14px; padding: 14px 16px; background: var(--c-key-bg); border-radius: var(--r); }
+.answer h3 { margin: 12px 0 6px; font-size: 15px; color: var(--c-key); }
+.answer h3:first-child { margin-top: 0; }
+.answer p { margin: 0; }
+.answer ul { margin: 0; padding-left: 1.3em; }
+.fig { margin: 10px 0 0; background: #FFF; border: 1px solid var(--c-border); border-radius: var(--r); padding: 8px; }
+.fig svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+.fig figcaption { font-size: 13px; color: var(--c-text-sub); text-align: center; margin-top: 4px; }
+.trend { background: var(--c-warn-bg); border: 1px solid #E8C770; border-radius: var(--r); padding: 16px 20px; margin-bottom: 24px; }
+.trend h2 { margin: 0 0 8px; font-size: 17px; color: var(--c-warn); }
+.trend ol { margin: 0; padding-left: 1.4em; }
+footer { color: var(--c-text-sub); font-size: 14px; padding: 24px 0 40px; border-top: 1px solid var(--c-border); }
+@media (max-width: 480px) { .hero h1 { font-size: 22px; } .btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="appbar"><div class="wrap"><span class="brand">労働経済学 論述演習</span><span class="progress" id="progress"></span></div></header>
+<section class="hero"><div class="wrap">
+  <h1>労働経済学Ⅰ 小テスト対策：論述と図</h1>
+  <p>木2「労働経済学Ⅰ」。実際の小テスト(1)、授業の演習問題、小テスト(2)の予想問題を、本番と同じ「記述＋図」の形で練習できます。</p>
+</div></section>
+<main class="wrap">
+  <section class="trend">
+    <h2>小テスト(1)（10/29）の出題傾向</h2>
+    <ol>
+      <li>計算問題はなく、全問が<strong>記述＋図</strong></li>
+      <li>「〜という言葉を必ず用いること」という<strong>用語の指定</strong>がある</li>
+      <li>資料の例の<strong>逆向き</strong>が出る（資料は賃金↑で労働↑ → 小テストは労働↓）</li>
+      <li>「影響が問題にならないのはどんな時か」と<strong>条件を考えさせる</strong></li>
+      <li>資料にない政策（ベーシックインカム）を、習ったモデルに<strong>当てはめる</strong></li>
+    </ol>
+  </section>
+  <section class="tips">
+    <h2>書き方のコツ</h2>
+    <ul>
+      <li>最初の1文で、何がどう変わるか（結論）を書く</li>
+      <li>指定された用語は、意味がわかる形で必ず入れる</li>
+      <li>図は「軸 → 変化前の線 → 変化後の線 → 最適点の移動」の順に描く</li>
+      <li>「代替効果と所得効果（規模効果）の大小で決まる」と書くべき問題を見落とさない</li>
+      <li>解答例を開くと、図に描くものと図の見本が出ます</li>
+    </ul>
+  </section>
+  <p class="filter-label">種類で絞り込む</p>
+  <div class="filter" role="group" aria-label="種類">
+    <button class="chip" data-f="all" aria-pressed="true">すべて</button>
+    <button class="chip" data-f="real" aria-pressed="false">本番の小テスト(1)</button>
+    <button class="chip" data-f="ex" aria-pressed="false">授業の演習問題</button>
+    <button class="chip" data-f="pred" aria-pressed="false">小テスト(2)予想</button>
+    <button class="chip" data-f="todo" aria-pressed="false">未クリアだけ</button>
+  </div>
+  <p class="filter-label">範囲で絞り込む</p>
+  <div class="filter" role="group" aria-label="範囲">
+    <button class="chip" data-r="all" aria-pressed="true">すべて</button>
+    <button class="chip" data-r="supply" aria-pressed="false">労働供給（第2〜6回）</button>
+    <button class="chip" data-r="demand" aria-pressed="false">労働需要・均衡（第7〜9回）</button>
+  </div>
+  <div id="list"></div>
+</main>
+<footer><div class="wrap">問題と解答例は個人の復習用に作ったもので、授業の公式な資料ではありません。入力した答えはこのブラウザにだけ保存されます。</div></footer>
+
+<script>
+/* ---------- 図（数値モデルから描く簡易グラフ） ---------- */
+const COL = { k: "#1A1A1A", b: "#0017C1", r: "#CE0000", o: "#D85A30", g: "#888780", gr: "#197A4B" };
+function fig(o) {
+  const W = 340, H = 250, x0 = 40, y0 = 214, x1 = 322, y1 = 18;
+  const X = v => x0 + (v / o.xmax) * (x1 - x0), Y = v => y0 - (v / o.ymax) * (y0 - y1);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (o.alt || "") + '" font-family="Noto Sans JP, sans-serif">';
+  (o.items || []).forEach(it => {
+    if (it.t === "fill") s += '<polygon points="' + it.pts.map(p => X(p[0]) + "," + Y(p[1])).join(" ") + '" fill="' + COL[it.c || "b"] + '" opacity="' + (it.o || .2) + '"/>';
+  });
+  s += '<path d="M' + x0 + ' ' + (y1 - 6) + ' V' + y0 + ' H' + (x1 + 8) + '" fill="none" stroke="' + COL.k + '" stroke-width="1"/>';
+  s += '<text x="' + (x1 + 6) + '" y="' + (y0 + 16) + '" font-size="12" text-anchor="end">' + o.xl + '</text>';
+  s += '<text x="' + (x0 - 6) + '" y="' + (y1 - 8) + '" font-size="12" text-anchor="end">' + o.yl + '</text>';
+  s += '<text x="' + (x0 - 6) + '" y="' + (y0 + 14) + '" font-size="11" text-anchor="end">O</text>';
+  (o.items || []).forEach(it => {
+    const c = COL[it.c || "k"], w = it.w || 1.5, d = it.d ? ' stroke-dasharray="5 4"' : "";
+    if (it.t === "line") s += '<line x1="' + X(it.a[0]) + '" y1="' + Y(it.a[1]) + '" x2="' + X(it.b[0]) + '" y2="' + Y(it.b[1]) + '" stroke="' + c + '" stroke-width="' + w + '"' + d + '/>';
+    if (it.t === "poly") s += '<polyline fill="none" points="' + it.pts.map(p => X(p[0]) + "," + Y(p[1])).join(" ") + '" stroke="' + c + '" stroke-width="' + w + '"' + d + '/>';
+    if (it.t === "hyp") {
+      const pts = []; const a = Math.max(it.k / o.ymax, it.from || 0.01), b = it.to || o.xmax;
+      for (let i = 0; i <= 60; i++) { const x = a + (b - a) * i / 60; const y = it.k / x; if (y <= o.ymax) pts.push(X(x) + "," + Y(y)); }
+      s += '<polyline fill="none" points="' + pts.join(" ") + '" stroke="' + c + '" stroke-width="' + w + '"' + d + '/>';
+      if (it.lab) { const lx = b * 0.97; s += '<text x="' + X(lx) + '" y="' + (Y(it.k / lx) - 5) + '" font-size="11" text-anchor="end" fill="' + c + '">' + it.lab + '</text>'; }
+    }
+    if (it.t === "pt") {
+      s += '<line x1="' + X(it.p[0]) + '" y1="' + Y(it.p[1]) + '" x2="' + X(it.p[0]) + '" y2="' + y0 + '" stroke="' + COL.g + '" stroke-width=".6" stroke-dasharray="3 3"/>';
+      s += '<circle cx="' + X(it.p[0]) + '" cy="' + Y(it.p[1]) + '" r="4" fill="' + c + '"/>';
+      s += '<text x="' + (X(it.p[0]) + (it.dx || 6)) + '" y="' + (Y(it.p[1]) + (it.dy || -6)) + '" font-size="12" font-weight="700" fill="' + c + '"' + (it.dx < 0 ? ' text-anchor="end"' : "") + '>' + it.lab + '</text>';
+    }
+    if (it.t === "tx") s += '<text x="' + X(it.p[0]) + '" y="' + Y(it.p[1]) + '" font-size="11" fill="' + c + '"' + (it.end ? ' text-anchor="end"' : "") + '>' + it.s + '</text>';
+  });
+  return s + '</svg>';
+}
+const FIG = {
+  // 賃金上昇の分解（u=c×l、T=24、p=500、M=6000、w 1000→1500）
+  wage: { xmax: 30, ymax: 90, xl: "余暇 l", yl: "c", alt: "賃金上昇の代替効果と所得効果", cap: "E₁→E′：代替効果（余暇↓）、E′→E₂：所得効果（余暇↑）。この図は代替効果が大きく労働↑。小テスト問1は所得効果が大きい逆のケース", items: [
+    { t: "line", a: [0, 60], b: [24, 12] }, { t: "line", a: [0, 84], b: [24, 12], c: "b" }, { t: "line", a: [24, 12], b: [24, 0] },
+    { t: "line", a: [0, 73.5], b: [24.5, 0], c: "r", d: 1, w: 1.2 },
+    { t: "hyp", k: 450, c: "g", w: 1.2, lab: "U₁" }, { t: "hyp", k: 588, c: "g", w: 1.2, lab: "U₂" },
+    { t: "pt", p: [15, 30], lab: "E₁", dy: 14 }, { t: "pt", p: [12.25, 36.74], lab: "E′", c: "r", dx: -6 }, { t: "pt", p: [14, 42], lab: "E₂", c: "b" },
+    { t: "tx", p: [24.6, 13], s: "B′" }] },
+  // 物価上昇（p 500→600）
+  price: { xmax: 30, ymax: 70, xl: "余暇 l", yl: "c", alt: "物価上昇による予算線の変化", cap: "B′が M/p→M/p′ に下がり、傾きが w/p→w/p′ にゆるやかに。低い無差別曲線上の E₂ へ（効用↓）", items: [
+    { t: "line", a: [0, 60], b: [24, 12] }, { t: "line", a: [0, 50], b: [24, 10], c: "o" }, { t: "line", a: [24, 12], b: [24, 0] },
+    { t: "hyp", k: 450, c: "g", w: 1.2, lab: "U₁" }, { t: "hyp", k: 375, c: "g", w: 1.2, lab: "U₂" },
+    { t: "pt", p: [15, 30], lab: "E₁" }, { t: "pt", p: [15, 25], lab: "E₂", c: "o", dy: 16 },
+    { t: "tx", p: [24.6, 13], s: "M/p" }, { t: "tx", p: [24.6, 7], s: "M/p′" }] },
+  // 非労働所得の増加（平行移動）
+  nonlabor: { xmax: 30, ymax: 70, xl: "余暇 l", yl: "c", alt: "非労働所得による予算線の平行移動", cap: "傾き w/p は同じで M/p だけ上に平行移動。E₀→E₁ で余暇↑・消費↑・労働↓（所得効果のみ）", items: [
+    { t: "line", a: [0, 48], b: [24, 0], c: "g" }, { t: "line", a: [0, 60], b: [24, 12], c: "b" }, { t: "line", a: [24, 12], b: [24, 0], c: "b" },
+    { t: "hyp", k: 288, c: "g", w: 1.2, lab: "U₀" }, { t: "hyp", k: 450, c: "g", w: 1.2, lab: "U₁" },
+    { t: "pt", p: [12, 24], lab: "E₀", dx: -6 }, { t: "pt", p: [15, 30], lab: "E₁", c: "b" }, { t: "tx", p: [24.6, 13], s: "B′（M/p）" }] },
+  // 留保賃金と端点解
+  reserve: { xmax: 32, ymax: 30, xl: "余暇 l", yl: "c", alt: "働かない端点と留保賃金", cap: "B′（l = T）で無差別曲線の傾き（点線＝w_r/p）が予算線の傾き w/p より急 → 働かない。市場賃金 < 留保賃金", items: [
+    { t: "line", a: [0, 21.6], b: [24, 12], c: "b" }, { t: "line", a: [24, 12], b: [24, 0], c: "b" },
+    { t: "hyp", k: 288, c: "g", w: 1.2, lab: "U" }, { t: "line", a: [14, 17], b: [31, 8.5], c: "r", d: 1, w: 1.2 },
+    { t: "pt", p: [24, 12], lab: "E（＝B′）", c: "r", dx: -6, dy: -8 }, { t: "tx", p: [2, 23], s: "予算線（傾き w/p）", c: "b" }, { t: "tx", p: [31.5, 6], s: "傾き w_r/p", c: "r", end: 1 }] },
+  // 生活保護
+  welfare: { xmax: 30, ymax: 55, xl: "余暇 l", yl: "c", alt: "生活保護で予算線に水平部分ができる", cap: "労働所得が g 未満の範囲は給付で c = g/p（水平）。元の E より働かない E′ の効用が高ければ働くのをやめる", items: [
+    { t: "line", a: [0, 48], b: [16, 16], c: "b" }, { t: "line", a: [16, 16], b: [24, 0], c: "g", d: 1, w: 1 }, { t: "line", a: [16, 16], b: [24, 16], c: "b", w: 3 }, { t: "line", a: [24, 16], b: [24, 0], c: "b" },
+    { t: "hyp", k: 288, c: "g", w: 1.2, lab: "u=288" }, { t: "hyp", k: 384, c: "o", w: 1.2, lab: "u=384" },
+    { t: "pt", p: [12, 24], lab: "E", dx: -6 }, { t: "pt", p: [24, 16], lab: "E′", c: "o", dy: -8 }, { t: "tx", p: [16.5, 18], s: "c = g/p" }] },
+  // 短期の労働需要と操業停止点
+  shortrun: { xmax: 6, ymax: 330, xl: "L", yl: "w, AR", alt: "限界収入曲線と平均収入曲線", cap: "MR_L と AR_L の交点が操業停止点。そこより下の MR_L（青い太線）が短期の労働需要曲線。賃金がそれより高いと w > AR_L で赤字", items: [
+    { t: "poly", pts: [[1, 100], [2, 150], [3, 200], [4, 200], [5, 180]], c: "g" }, { t: "poly", pts: [[1, 100], [2, 200], [3, 300], [4, 200]] },
+    { t: "line", a: [4, 200], b: [5, 100], c: "b", w: 3.5 }, { t: "line", a: [0, 250], b: [6, 250], c: "r", d: 1, w: 1 },
+    { t: "pt", p: [4, 200], lab: "操業停止点", c: "o", dy: -8 }, { t: "tx", p: [5.1, 184], s: "AR_L" }, { t: "tx", p: [3.05, 305], s: "MR_L" }, { t: "tx", p: [0.2, 258], s: "高すぎる賃金（生産しない）", c: "r" }] },
+  // 長期：賃金上昇の分解（資本が減るケース）
+  isoA: { xmax: 30, ymax: 130, xl: "L", yl: "K", alt: "代替効果と規模効果", cap: "E₁→E′：代替効果（労働↓・資本↑）、E′→E₂：規模効果（労働↓・資本↓）。この図は規模効果が大きく、資本は 40→30 と差し引きで減る", items: [
+    { t: "line", a: [0, 80], b: [20, 0] }, { t: "line", a: [0, 120], b: [13.33, 0], c: "r", d: 1, w: 1.2 }, { t: "line", a: [0, 60], b: [6.67, 0], c: "b" },
+    { t: "hyp", k: 400, c: "g", w: 1.2, lab: "I₁" }, { t: "hyp", k: 100, c: "g", w: 1.2, lab: "I₂", to: 26 },
+    { t: "pt", p: [10, 40], lab: "E₁" }, { t: "pt", p: [6.67, 60], lab: "E′", c: "r" }, { t: "pt", p: [3.33, 30], lab: "E₂", c: "b", dx: -6 }] },
+  // 長期：通常の分解（資本が増えるケース）
+  iso: { xmax: 30, ymax: 130, xl: "L", yl: "K", alt: "賃金上昇の代替効果と規模効果", cap: "労働は 10→6.7→5 と両方の効果で減る（長期の労働需要曲線は右下がり）。資本はこの図では 40→60→45 と増える", items: [
+    { t: "line", a: [0, 80], b: [20, 0] }, { t: "line", a: [0, 120], b: [13.33, 0], c: "r", d: 1, w: 1.2 }, { t: "line", a: [0, 90], b: [10, 0], c: "b" },
+    { t: "hyp", k: 400, c: "g", w: 1.2, lab: "I₁" }, { t: "hyp", k: 225, c: "g", w: 1.2, lab: "I₂", to: 28 },
+    { t: "pt", p: [10, 40], lab: "E₁" }, { t: "pt", p: [6.67, 60], lab: "E′", c: "r" }, { t: "pt", p: [5, 45], lab: "E₂", c: "b", dx: -6 }] },
+  // 均衡と余剰
+  eq: { xmax: 105, ymax: 105, xl: "L", yl: "w", alt: "労働市場の均衡と余剰", cap: "青＝生産者余剰、緑＝労働者余剰。賃金が w̄ に固定されると雇用は L₁ になり、赤い△CDE の分だけ総余剰が減る", items: [
+    { t: "fill", pts: [[0, 100], [50, 50], [0, 50]], c: "b" }, { t: "fill", pts: [[0, 50], [50, 50], [0, 0]], c: "gr" }, { t: "fill", pts: [[40, 60], [40, 40], [50, 50]], c: "r", o: .5 },
+    { t: "line", a: [0, 100], b: [100, 0] }, { t: "line", a: [0, 0], b: [100, 100] }, { t: "line", a: [0, 60], b: [60, 60], c: "r", d: 1, w: 1 },
+    { t: "pt", p: [50, 50], lab: "E" }, { t: "tx", p: [36, 63], s: "C" }, { t: "tx", p: [36, 34], s: "D" }, { t: "tx", p: [92, 12], s: "L_D" }, { t: "tx", p: [92, 96], s: "L_S" }, { t: "tx", p: [61, 62], s: "w̄", c: "r" }] },
+  // 労働需要のシフト（製品需要の減少）
+  dshift: { xmax: 125, ymax: 125, xl: "L", yl: "w", alt: "労働需要曲線の左シフト", cap: "製品需要が減ると規模効果で L_D が左へ。E₁→E₂ で賃金↓・雇用↓、総余剰（△）も小さくなる。需要増加ならこの逆", items: [
+    { t: "line", a: [0, 120], b: [120, 0], c: "g" }, { t: "line", a: [0, 100], b: [100, 0], c: "b" }, { t: "line", a: [0, 0], b: [115, 115] },
+    { t: "pt", p: [60, 60], lab: "E₁" }, { t: "pt", p: [50, 50], lab: "E₂", c: "b", dx: -6, dy: 16 }, { t: "tx", p: [104, 22], s: "L_D¹" }, { t: "tx", p: [78, 30], s: "L_D²", c: "b" }, { t: "tx", p: [108, 112], s: "L_S", end: 1 }] },
+  // 外国人労働者の流入
+  immig: { xmax: 105, ymax: 105, xl: "L", yl: "w", alt: "労働供給曲線の右シフト", cap: "L_S¹→L_S²（外国人の流入）。賃金 60→50、雇用 40→50。総余剰は増えるが、国内労働者の雇用は L′=30 に減る", items: [
+    { t: "line", a: [0, 100], b: [100, 0] }, { t: "line", a: [0, 20], b: [80, 100], c: "g" }, { t: "line", a: [0, 0], b: [100, 100], c: "b" },
+    { t: "line", a: [0, 50], b: [50, 50], c: "g", d: 1, w: .8 },
+    { t: "pt", p: [40, 60], lab: "E₁", dx: -6 }, { t: "pt", p: [50, 50], lab: "E₂", c: "b", dy: 16 }, { t: "pt", p: [30, 50], lab: "L′", c: "o", dx: -6, dy: -8 },
+    { t: "tx", p: [70, 96], s: "L_S¹" }, { t: "tx", p: [96, 88], s: "L_S²", c: "b", end: 1 }, { t: "tx", p: [92, 14], s: "L_D" }] },
+  // 無差別曲線が交わると仮定した図
+  cross: { xmax: 10, ymax: 10, xl: "余暇 l", yl: "c", alt: "無差別曲線が交わると仮定した図", cap: "交点 A と、同じ余暇で上下に並ぶ B（U₁上）と C（U₂上）。C は B の右上方なので u(C) > u(B)。でも u(B) = u(A) = u(C) で矛盾", items: [
+    { t: "poly", pts: [[1, 9.5], [2, 6], [3, 4.6], [4.5, 3.6], [6.5, 2.9], [9.5, 2.3]], c: "g" }, { t: "poly", pts: [[1.7, 9.5], [2.4, 6.4], [3, 4.6], [4, 3.2], [6, 2.2], [9.5, 1.4]], c: "o" },
+    { t: "pt", p: [3, 4.6], lab: "A" }, { t: "pt", p: [2.3, 6.8], lab: "C", c: "o", dx: -6 }, { t: "pt", p: [2.3, 5.6], lab: "B", c: "g", dx: -6, dy: 14 },
+    { t: "tx", p: [9.6, 2.6], s: "U₁", end: 1 }, { t: "tx", p: [9.6, 0.9], s: "U₂", end: 1 }] }
+};
+
+/* ---------- 問題 ---------- */
+const Q = [
+  { no: 1, kind: "real", area: "supply", src: "小テスト(1) 問1", title: "賃金上昇で労働時間が減った",
+    prompt: "賃金を上昇させる政策を行った結果、個人Aの労働時間が減少した。このような状況を経済学的に説明しなさい。ただし、所得効果と代替効果という言葉を必ず使うこと。",
+    must: ["所得効果", "代替効果"],
+    kw: [["所得効果"], ["代替効果"], ["余暇"], ["限界費用", "相対価格", "実質賃金"], ["上回", "大きい"], ["正常財", "豊か", "所得が増"]],
+    draw: ["縦軸 c・横軸 l、B′を軸に急になる予算線", "元の U₁ に新しい傾きで接する補償予算線（点線）と E′", "E₁→E′（左へ：代替効果）と E′→E₂（右へ：所得効果）。今回は E₂ が E₁ より右（余暇↑）"],
+    fig: "wage",
+    ans: "賃金の上昇は余暇の限界費用（相対価格 w/p）を高めるので、同じ無差別曲線上で余暇を減らし労働を増やす代替効果が働く。一方、時間あたりの所得が増えるので、正常財である消費財と余暇をともに増やそうとする所得効果が働き、こちらは労働を減らす方向に働く。個人Aでは所得効果が代替効果を上回ったため、余暇が増え、労働時間が減少した。賃金がすでに高い人ほど起こりやすく、労働供給曲線が後方屈曲する部分にあたる。" },
+  { no: 2, kind: "real", area: "supply", src: "小テスト(1) 問2-1", title: "物価を上昇させる政策",
+    prompt: "景気回復のために物価を上昇させる政策は、家計（個人）にとってどのような影響を与えるのかを経済学的に図を用いて説明しなさい。",
+    must: [],
+    kw: [["M/p", "実質的な非労働所得", "非労働所得"], ["w/p", "実質賃金", "相対価格"], ["内側", "下が"], ["効用"], ["消費"], ["代替効果"], ["所得効果"]],
+    draw: ["元の予算線（B′ の高さ M/p、傾き w/p）", "物価上昇後の予算線（B′ が M/p′ に下がり、傾き w/p′ でゆるやか）", "E₁（U₁上）から、低い無差別曲線 U₂ 上の E₂ へ"],
+    fig: "price",
+    ans: "物価が p から p′ に上がると、非労働所得で買える消費財が M/p から M/p′ に減り（実質的な所得の減少）、相対価格 w/p も w/p′ に下がる（実質賃金の低下）。予算線は点 B′ が下がり傾きもゆるやかになって内側に動くので、個人は以前より低い無差別曲線上の点しか選べず、消費は減り効用は下がる。物価上昇は家計にとって望ましくない。労働供給が増えるか減るかは代替効果と所得効果の大小で決まり、資料の図では所得効果が大きく労働供給は増える。" },
+  { no: 3, kind: "real", area: "supply", src: "小テスト(1) 問2-2", title: "物価上昇が問題にならない場合",
+    prompt: "問2-1での影響が問題にならない場合はどのような時であるのかを経済学的に図を用いて説明しなさい。（図は問2-1で作成したものを用いること。）",
+    must: [],
+    kw: [["賃金"], ["非労働所得"], ["同じ割合", "以上", "上回"], ["実質賃金", "w/p"], ["予算線"], ["元", "戻"], ["効用"]],
+    draw: ["問2-1の図をそのまま使う", "内側に動いた予算線 A′B′ が、賃金と非労働所得の上昇で元の AB の位置（またはその外側）まで戻ることを矢印で示す"],
+    fig: "price",
+    ans: "問2-1の問題は、物価の上昇によって実質賃金 w/p と実質的な非労働所得 M/p が下がり、予算線が内側に動いて効用が下がることにある。したがって、物価の上昇と同じ割合以上で名目賃金 w と非労働所得 M も上がる場合には問題にならない。このとき実質賃金と実質的な非労働所得は元の水準以上に保たれ、予算線は元の位置に戻るかそれより外側に動くので、元の最適点 E₁ 以上の効用を得られる。景気回復で賃金や所得が物価以上に増えるなら、物価上昇は家計にとって問題にならない。" },
+  { no: 4, kind: "real", area: "supply", src: "小テスト(1) 問3", title: "結婚を機に仕事を辞めた",
+    prompt: "ある個人Bは結婚を機に仕事を辞めてしまった。このような状況は、労働供給モデルではどのようにとらえることができるのかを図を用いて説明しなさい。ただし、非労働所得と留保賃金という言葉を必ず用いること。",
+    must: ["非労働所得", "留保賃金"],
+    kw: [["非労働所得"], ["留保賃金"], ["配偶者"], ["限界代替率", "MRS"], ["上回", "より高", "下回"], ["インセンティブ"], ["端点", "すべて余暇", "労働時間はゼロ", "働かない"]],
+    draw: ["非労働所得で M/p だけ上がった予算線（A から B′ まで、B′ から B へは垂直）", "B′（＝E、l = T）で予算線より急な無差別曲線", "E での接線（点線、傾き w_r/p）"],
+    fig: "reserve",
+    ans: "結婚によって配偶者の所得が個人Bにとっての非労働所得になり、予算線は M/p だけ上に平行移動して、働かなくても M/p の消費ができるようになる。消費財の限界効用が下がるので、時間をすべて余暇に使う点 B′ での限界代替率が大きくなり、それに等しい賃金率である留保賃金が上がる。市場の賃金率が留保賃金を下回ると、B′ では限界代替率が相対価格 w/p を上回り、余暇を減らして働くインセンティブがない。そのため最適点は労働時間ゼロの端点 E となり、仕事を辞めたと説明できる。" },
+  { no: 5, kind: "real", area: "supply", src: "小テスト(1) 問4", title: "ベーシックインカム",
+    prompt: "国民の生活を守るための政策としてベーシックインカムが導入されたとする。この時、個人の労働供給にどのような影響を与えるかを労働供給モデルを基に説明しなさい。ここで、ベーシックインカムは国民に一律で同額の所得給付を行う政策であるとする。",
+    must: [],
+    kw: [["非労働所得"], ["平行移動", "平行"], ["代替効果"], ["所得効果"], ["余暇"], ["労働供給", "労働時間"], ["留保賃金"]],
+    draw: ["元の予算線と、M/p だけ上に平行移動した予算線", "E₀ から右上の E₁ へ（余暇↑・消費↑）"],
+    fig: "nonlabor",
+    ans: "ベーシックインカムは働いても働かなくても一律で同額が給付されるので、非労働所得 M の増加と同じである。賃金率は変わらないので相対価格 w/p も変わらず、代替効果は生じない。予算線は M/p だけ上に平行移動し、所得効果だけが働く。消費財と余暇が正常財であれば、消費財も余暇も増え、労働供給は減る（効用は上がる）。さらに留保賃金も上がるので、市場賃金が留保賃金を下回る人は働くのをやめる。したがって、ベーシックインカムは生活を守る一方で、労働供給を減らす効果を持つ。" },
+
+  { no: 6, kind: "ex", area: "supply", src: "第2回 演習 問1", title: "料理の選好関係",
+    prompt: "ある個人の料理の好みを考える。料理は日本料理（j）、中華料理（c）、イタリア料理（i）、フランス料理（f）の4つ。(1) 中華料理よりイタリア料理を好む (2) 日本料理より中華料理を好むとき、日本料理とイタリア料理の関係 (3) イタリア料理よりフランス料理を好むとき、中華料理とフランス料理の関係 (4) 4つの料理の選好関係、をそれぞれ効用関数で表しなさい。",
+    must: [],
+    kw: [["u(c)<u(i)", "u(c) < u(i)"], ["u(j)<u(i)", "u(j) < u(i)"], ["u(c)<u(f)", "u(c) < u(f)"], ["u(j)<u(c)<u(i)<u(f)", "u(j) < u(c) < u(i) < u(f)"]],
+    draw: [],
+    ans: "(1) u(c) < u(i)。(2) u(j) < u(c) と u(c) < u(i) から推移性により u(j) < u(i)。(3) u(c) < u(i) と u(i) < u(f) から u(c) < u(f)。(4) u(j) < u(c) < u(i) < u(f)。(2)(3)は与えられた条件をそのまま書くのではなく、聞かれている2つの料理を比べる点に注意する。" },
+  { no: 7, kind: "ex", area: "supply", src: "第2回 演習 問2", title: "授業を受けることの機会費用",
+    prompt: "「労働経済学」の授業を受けることによる、自分自身にとっての機会費用は何であるかを説明しなさい。",
+    must: [],
+    kw: [["機会費用"], ["選ばなかった", "選択しなかった", "あきらめ"], ["アルバイト", "賃金", "バイト"], ["会計上の費用", "授業料"]],
+    draw: [],
+    ans: "機会費用とは、ある選択をしたことで選ばなかった行動から得られたはずの利益である。授業の90分を他に使っていれば、例えばアルバイトをして賃金（時給1,100円なら1,100×1.5＝1,650円）を得られたし、他の科目の勉強や休息からも効用を得られた。これらのうち最も価値の高いものが、授業を受けることの機会費用である。授業料は会計上の費用であり、機会費用とは区別する。" },
+  { no: 8, kind: "ex", area: "supply", src: "第3回 演習 問一", title: "無差別曲線が交わらないことの証明",
+    prompt: "無差別曲線がまじわらないことを、無差別曲線の特徴を使って証明しなさい。",
+    must: [],
+    kw: [["交わる", "交わったと仮定"], ["右上方", "右上"], ["効用が等し", "同じ効用"], ["u(C)>u(B)", "u(C) > u(B)", "効用が高"], ["矛盾"]],
+    draw: ["交わる2本の無差別曲線 U₁・U₂ と交点 A", "同じ余暇で上下に並ぶ B（U₁上）と C（U₂上）"],
+    fig: "cross",
+    ans: "効用水準の異なる2本の無差別曲線 U₁ と U₂ が点 A で交わると仮定する。交点以外では2本は離れているので、同じ余暇の量で U₁ 上の点 B と U₂ 上の点 C が上下に並ぶ（C が上）。C は B の右上方にあるので、特徴「右上方にあるほど効用水準は高い」より u(C) > u(B) である。一方、A と B は同じ U₁ 上、A と C は同じ U₂ 上にあるので効用が等しく、u(B) = u(A) = u(C) となる。これは矛盾するので、無差別曲線同士は交わらない。" },
+  { no: 9, kind: "ex", area: "supply", src: "第3回 演習 問二", title: "労働供給を行わない要因",
+    prompt: "個人が労働供給を行わない要因として何が考えられるか答えなさい。",
+    must: [],
+    kw: [["端点", "l = T", "すべて余暇"], ["限界代替率", "MRS"], ["実質賃金", "賃金が低"], ["選好", "余暇を強く好"], ["非労働所得"]],
+    draw: ["予算線の端点（l = T）で、予算線より急な無差別曲線"],
+    fig: "reserve",
+    ans: "働かないとは、予算線の端点（余暇 l = T）を選ぶことであり、その点で限界代替率が相対価格 w/p 以上になる場合に起こる。要因は、①実質賃金 w/p が低く余暇の限界費用が小さいこと（賃金が低い、物価が高い）、②育児・介護・家事、通学、健康などで余暇を強く好む選好を持ち、無差別曲線の傾きが急であること、③資産、仕送り、年金、配偶者の所得などの非労働所得があり、働かなくても消費できることである。" },
+  { no: 10, kind: "ex", area: "supply", src: "第4回 演習 問1", title: "中高年引きこもりと留保賃金",
+    prompt: "中高年引きこもりの働くことに対してインセンティブを阻害する要因を経済学的に考えなさい。ただし、留保賃金という言葉を必ず用いること。",
+    must: ["留保賃金"],
+    kw: [["留保賃金"], ["下回", "より低"], ["非労働所得", "年金", "親"], ["心理的", "不安", "負担"], ["ブランク", "技能", "市場賃金"], ["インセンティブ"]],
+    draw: ["親の年金などで上がった予算線と、B′ で急な無差別曲線（端点）", "接線の傾き w_r/p と予算線の傾き w/p の比較"],
+    fig: "reserve",
+    ans: "留保賃金とは働くかどうかの境界になる賃金率で、時間をすべて余暇に使う点の限界代替率に等しい。市場賃金が留保賃金を下回ると、働くインセンティブは生まれない。中高年の引きこもりでは、①親の年金・資産や同居による生活費の少なさが非労働所得となり、留保賃金を高める、②対人関係への不安など働くことの心理的負担が大きく、余暇の価値が高いため留保賃金が上がる、③長いブランクや技能の低下で提示される市場賃金が低い、という理由から市場賃金が留保賃金を下回りやすい。職業訓練で賃金を上げ、段階的な支援で留保賃金を下げることが対策になる。" },
+  { no: 11, kind: "ex", area: "supply", src: "第4回 演習 問2", title: "物価を低下させる政策",
+    prompt: "物価高騰の影響を緩和するために物価を低下させる政策は、家計（個人）にとってどのような影響を与えるのかを労働供給モデルを基に図を用いて説明しなさい。",
+    must: [],
+    kw: [["M/p", "非労働所得"], ["w/p", "実質賃金"], ["外側", "上が"], ["効用"], ["消費"], ["代替効果"], ["所得効果"]],
+    draw: ["物価上昇の図（図2-4）の逆：B′ が上がり、予算線の傾きが急になる", "高い無差別曲線上の E₂ へ"],
+    fig: "price",
+    ans: "物価が下がると、非労働所得で買える消費財が M/p から増え（実質的な所得の増加）、相対価格 w/p も上がる（実質賃金の上昇）。予算線は点 B′ が上がり傾きも急になって外側に動くので、個人はより高い無差別曲線上の点を選べ、消費は増え効用は上がる。家計にとって望ましい政策である。ただし、実質賃金の上昇は代替効果で余暇を減らし、所得効果で余暇を増やすので、労働供給が増えるか減るかは両者の大小で決まる。（図は物価上昇の図を逆向きに読む）" },
+  { no: 12, kind: "ex", area: "supply", src: "第6回 演習", title: "生活保護と労働供給",
+    prompt: "政府が定める最低生活費（最低保障所得）g に満たない所得の個人にその不足分が給付される（所得が wL₀ (≤ g) なら g − wL₀ の給付）。その他の設定は授業の労働供給モデルと同じで、非労働所得はないとする。このとき、生活保護給付が個人の労働供給に与える影響を考えなさい。",
+    must: [],
+    kw: [["水平"], ["給付が減", "給付が1円減", "手取りが増えない"], ["実質的な賃金", "賃金はゼロ", "ゼロ"], ["働かない", "労働時間がゼロ", "働くのをやめ"], ["インセンティブ"], ["予算線"]],
+    draw: ["元の予算線と、高さ g/p の水平部分をつないだ折れ線", "元の最適点 E と、働かない点 E′（l = T, c = g/p）を通る無差別曲線"],
+    fig: "welfare",
+    ans: "労働所得が g に満たない範囲では、不足分が給付されて所得が g に保たれるので、予算線は高さ g/p の水平な部分を持つ折れ線になる。水平部分では働いて所得が1円増えると給付が1円減り、手取りが増えないので実質的な賃金はゼロである。この範囲では余暇を増やすほど効用が上がるため、働くならまったく働かない点（l = T、c = g/p）を選ぶ。もともと所得が g 未満の人や、g を少し上回っていた人の一部は働くのをやめる。生活保護は生活を守る一方で、働くインセンティブを弱め労働供給を減らす。" },
+
+  { no: 13, kind: "pred", area: "demand", src: "予想（第8回・逆向き）", title: "賃金が上がったのに機械を減らした企業",
+    prompt: "賃金が上昇したにもかかわらず、ある企業は機械（資本）の投入量を減らした。このような状況を長期の労働需要モデルを基に説明しなさい。ただし、代替効果と規模効果という言葉を必ず使うこと。",
+    must: ["代替効果", "規模効果"],
+    kw: [["代替効果"], ["規模効果"], ["w/r", "相対価格", "割高"], ["限界費用", "MC"], ["生産量"], ["上回", "大きい"], ["労働"]],
+    draw: ["縦軸 K・横軸 L。元の等生産量曲線 I₁ と等費用線の接点 E₁", "新しい傾き w₂/r で I₁ に接する線（点線）と E′（代替効果：K↑）", "生産量が減った I₂ と接点 E₂（規模効果：K↓）。E₂ の K が E₁ より下"],
+    fig: "isoA",
+    ans: "賃金が上がると相対価格 w/r が上がるので、生産量が同じなら割高になった労働を減らし資本を増やす代替効果が働き、資本は増える方向に動く。一方、賃金上昇で生産の限界費用が上がり価格を上回るので、企業は生産量を減らし、労働も資本も減らす規模効果が働く。この企業では資本に対する規模効果が代替効果を上回ったため、資本の投入量が減った。なお労働はどちらの効果でも減るので、労働需要は必ず減る。" },
+  { no: 14, kind: "pred", area: "demand", src: "予想（第7回・政策への当てはめ）", title: "最低賃金の引き上げで操業をやめた企業",
+    prompt: "最低賃金の引き上げによって賃金が上昇した結果、ある企業が操業をやめてしまった。このような状況を短期の労働需要モデルを基に図を用いて説明しなさい。ただし、限界収入と平均収入という言葉を必ず使うこと。",
+    must: ["限界収入", "平均収入"],
+    kw: [["限界収入"], ["平均収入"], ["pMP", "賃金と等しく", "＝w", "= w"], ["操業停止点"], ["赤字", "総費用が総収入を上回"], ["上回"]],
+    draw: ["縦軸 w・横軸 L。山形の AR_L と MR_L（MR_L は AR_L の頂点を通って下がる）", "交点（操業停止点）と、それより下の MR_L が労働需要曲線", "引き上げ後の賃金の水平線（操業停止点より上）"],
+    fig: "shortrun",
+    ans: "短期の企業は、労働の限界収入 pMP_L が賃金に等しくなるまで労働を雇う。最低賃金の引き上げで賃金が上がると、雇用は限界収入曲線に沿って減る。さらに賃金が限界収入曲線と平均収入曲線の交点である操業停止点を超えると、賃金が平均収入 py/L を上回り、人件費 wL が売上 py を上回って、生産すると赤字になる。そのため企業は生産をやめ、労働も需要しなくなった。" },
+  { no: 15, kind: "pred", area: "demand", src: "予想（第9回・逆向き）", title: "製品需要の減少と労働市場",
+    prompt: "景気の悪化によって企業の製品に対する需要が減少した。このとき、労働市場の賃金率と雇用量、生産者余剰と労働者余剰はどのように変化するかを図を用いて説明しなさい。",
+    must: [],
+    kw: [["規模効果"], ["労働需要曲線"], ["左"], ["賃金"], ["雇用"], ["生産者余剰"], ["労働者余剰"]],
+    draw: ["労働需要曲線 L_D¹ と、左にシフトした L_D²、労働供給曲線 L_S", "均衡点 E₁ から左下の E₂ へ"],
+    fig: "dshift",
+    ans: "製品需要が減ると企業の生産量が減り、規模効果によって労働需要が減るので、労働需要曲線は左にシフトする。均衡点は E₁ から左下の E₂ に移り、賃金率は下がり、雇用量も減る。総余剰は小さくなり、需要曲線と賃金の間の生産者余剰も、賃金と供給曲線の間の労働者余剰もともに減る。したがって製品需要の減少は、企業と労働者の双方にとって望ましくない（資料の生産物需要の増加の逆）。" },
+  { no: 16, kind: "pred", area: "demand", src: "予想（第9回）", title: "外国人労働者の受け入れ拡大",
+    prompt: "外国人労働者の受け入れを拡大する政策が、社会全体、企業、国内の労働者にそれぞれどのような影響を与えるかを、余剰という言葉を用いて図で説明しなさい。ただし、外国人労働者と国内労働者は代替可能とする。",
+    must: ["余剰"],
+    kw: [["労働供給曲線"], ["右"], ["賃金"], ["雇用"], ["総余剰"], ["生産者余剰"], ["国内労働者"], ["減"]],
+    draw: ["労働需要曲線 L_D と、右にシフトする労働供給曲線 L_S¹→L_S²", "E₁→E₂（賃金↓・雇用↑）と、国内労働者の雇用 L′"],
+    fig: "immig",
+    ans: "外国人労働者の流入で労働供給曲線が右にシフトし、均衡点は E₁ から E₂ に移って、賃金率は下がり雇用量は増える。社会全体の利益である総余剰は拡大し、賃金が下がるので企業の生産者余剰も増える。市場全体の労働者余剰も増える。しかし国内労働者は、賃金が下がったうえに雇用も L₁* から L′ に減るので、その余剰は減少する。外国人労働者の受け入れは社会全体の利益を増やすが、国内労働者の利益を減らす。" },
+  { no: 17, kind: "pred", area: "demand", src: "予想（第9回・条件を考える）", title: "国内労働者の損が問題にならない場合",
+    prompt: "問16の政策で、国内労働者の利益が減ることが問題にならないのはどのような場合か、経済学的に図を用いて説明しなさい。",
+    must: [],
+    kw: [["賃金が下がらない", "賃金は下がらない", "賃金が維持"], ["労働需要曲線"], ["右"], ["生産物需要", "製品需要"], ["代替", "補完"]],
+    draw: ["問16の図に、右へシフトした労働需要曲線を加え、賃金が元の水準に戻る（下がらない）様子を描く"],
+    fig: "immig",
+    ans: "国内労働者の利益が減るのは、労働供給の増加で賃金が下がり、国内労働者の雇用が減るからである。したがって、同時に生産物需要が増えるなどして労働需要曲線も右にシフトし、賃金が下がらなければ問題にならない。このとき雇用は増え、国内労働者の賃金と雇用は維持される。また、外国人労働者と国内労働者が代替的ではなく、別の仕事を担う補完的な関係にある場合も、国内労働者の賃金は下がりにくい（資料の「代替可能」という仮定が外れる場合）。" },
+  { no: 18, kind: "pred", area: "demand", src: "予想（第8回・逆向き）", title: "機械・AIが安くなったときの労働需要",
+    prompt: "機械やAIの導入費用が下がった（レンタルコストが低下した）とき、企業の労働需要は増えるか減るか。長期の労働需要モデルを基に説明しなさい。ただし、代替効果と規模効果という言葉を必ず使うこと。",
+    must: ["代替効果", "規模効果"],
+    kw: [["代替効果"], ["規模効果"], ["w/r", "相対価格"], ["資本"], ["生産量"], ["大小", "わからない"]],
+    draw: ["等費用線の傾き w/r が急になる（r が下がるため）", "代替効果：同じ生産量で労働↓・資本↑。規模効果：生産量↑で労働↑・資本↑"],
+    ans: "レンタルコスト r が下がると相対価格 w/r が上がるので、生産量が同じなら相対的に割高になった労働を資本に置き換える代替効果が働き、労働需要は減る。一方、生産の費用が下がるので生産量が増え、労働も資本も増える規模効果が働き、労働需要は増える。2つの効果が逆向きに働くので、労働需要が増えるか減るかは代替効果と規模効果の大小関係で決まり、理論的にはわからない（資料のレンタルコスト上昇の逆）。" },
+  { no: 19, kind: "pred", area: "demand", src: "予想（第8回）", title: "長期の労働需要曲線が右下がりの理由",
+    prompt: "長期の労働需要曲線が右下がりになる理由を、図を用いて説明しなさい。ただし、代替効果と規模効果という言葉を必ず使うこと。",
+    must: ["代替効果", "規模効果"],
+    kw: [["代替効果"], ["規模効果"], ["等生産量曲線"], ["等費用線"], ["限界費用", "MC"], ["どちらも", "両方"], ["右下がり"]],
+    draw: ["等生産量曲線 I₁ と等費用線の接点 E₁", "新しい傾きで I₁ に接する線と E′（代替効果）", "I₂ と E₂（規模効果）。L が E₁→E′→E₂ で減り続ける"],
+    fig: "iso",
+    ans: "賃金が上がると等費用線の傾き w/r が急になり、同じ生産量（等生産量曲線 I₁）を最小費用で作る点は E₁ から E′ に移る。割高になった労働を資本に置き換えるこの動きが代替効果で、労働は減る。さらに賃金上昇で生産の限界費用が上がり価格を上回るので、生産量が減って I₂ 上の E₂ に移り、労働も資本も減る。これが規模効果である。労働はどちらの効果でも減るので、賃金が上がるほど労働需要は減り、長期の労働需要曲線は右下がりになる。（資本は2つの効果が逆向きなので増減はわからない）" },
+  { no: 20, kind: "pred", area: "demand", src: "予想（第9回・資料の「自分で考える」）", title: "均衡より低い賃金のとき",
+    prompt: "労働市場の賃金率が均衡賃金よりも低い水準にあるとき、何が起こり、どのように均衡に向かうかを図を用いて説明しなさい。また、そのときの社会全体の余剰についても述べなさい。",
+    must: [],
+    kw: [["超過需要", "人手不足"], ["労働供給"], ["労働需要"], ["賃金を上げ", "賃金が上が"], ["均衡"], ["総余剰"], ["小さ", "減"]],
+    draw: ["L_D と L_S、均衡点 E", "均衡より低い賃金の水平線と、そこでの供給量 L₁・需要量 L₂", "失われる余剰の三角形"],
+    fig: "eq",
+    ans: "賃金率が均衡賃金より低いと、労働供給量 L₁ が労働需要量 L₂ を下回り、L₂ − L₁ の超過需要（人手不足）が発生する。雇用できるのは働きたい人の L₁ だけである。高い賃金を払ってでも雇いたい企業がいるので、企業は賃金を上げて労働者を集めようとし、賃金が上がると労働供給は増え労働需要は減って、均衡賃金で需給が一致する。均衡より低い賃金のままだと雇用が L₁ に限られ、均衡のときと比べて三角形の分だけ総余剰が小さくなる。均衡点で社会全体の余剰が最大になる。" },
+  { no: 21, kind: "pred", area: "demand", src: "予想（第8回・資料の「自分で考える」）", title: "pMP_L = w、pMP_K = r となる理由",
+    prompt: "長期の利潤最大化において、労働と資本についてそれぞれ限界収入と限界費用が等しくなる（pMP_L = w、pMP_K = r）理由を説明し、このとき費用最小化の条件も満たされることを示しなさい。",
+    must: [],
+    kw: [["限界収入"], ["限界費用"], ["増やす", "減らす"], ["利潤"], ["インセンティブ"], ["w/r", "MP_L/MP_K"], ["費用最小化"]],
+    draw: [],
+    ans: "pMP_L > w のとき、労働を1単位増やすと収入の増加が費用の増加を上回るので、労働を増やすと利潤が増える。pMP_L < w のときは労働を減らすと利潤が増える。どちらのインセンティブもない pMP_L = w のとき利潤が最大になる。長期では資本も変えられるので、同じ理由で pMP_K = r も成り立つ。2つの式を割ると MP_L/MP_K = w/r となり、技術的限界代替率が相対価格に等しいという費用最小化の条件も満たされる。" }
+];
+
+/* ---------- 画面 ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const KEY = "rodo-keizai-ronjutsu-v1";
+const state = store.get(KEY, { text: {}, clear: {} });
+let filter = "all", area = "all";
+const KIND = { real: "本番の小テスト", ex: "授業の演習", pred: "予想問題" };
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function norm(s) { return s.replace(/\s/g, "").replace(/＝/g, "=").replace(/＜/g, "<").replace(/＞/g, ">").toLowerCase(); }
+
+function render() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  Q.forEach(q => {
+    if (filter === "todo" && state.clear[q.no]) return;
+    if (filter !== "all" && filter !== "todo" && q.kind !== filter) return;
+    if (area !== "all" && q.area !== area) return;
+    const card = document.createElement("article");
+    card.className = "card";
+    const f = q.fig ? FIG[q.fig] : null;
+    card.innerHTML =
+      '<div class="card-head"><span class="qno">問' + q.no + '</span><h2 class="qtitle">' + esc(q.title) + '</h2>' +
+      '<span class="tag ' + q.kind + '">' + KIND[q.kind] + '</span><span class="tag">' + esc(q.src) + (state.clear[q.no] ? "・クリア済み" : "") + '</span></div>' +
+      '<p class="prompt">' + esc(q.prompt) + '</p>' +
+      (q.must.length ? '<p class="must">必ず使う言葉：<b>' + q.must.map(esc).join("、") + '</b></p>' : '') +
+      '<label for="t' + q.no + '" hidden>問' + q.no + 'の解答</label>' +
+      '<textarea id="t' + q.no + '" placeholder="ここに答えを書く（目安150〜250字）"></textarea>' +
+      '<div class="meta"><span id="c' + q.no + '">0字</span><span>キーワード ' + q.kw.length + '個</span></div>' +
+      '<div class="btns"><button class="btn btn-primary" data-act="check">キーワードチェック</button><button class="btn btn-secondary" data-act="ans" aria-expanded="false">解答例と図を見る</button></div>' +
+      '<div class="result" id="r' + q.no + '" hidden aria-live="polite"></div>' +
+      '<div class="answer" id="a' + q.no + '" hidden><h3>解答例</h3><p>' + esc(q.ans) + '</p>' +
+      (q.draw.length ? '<h3>図に描くもの</h3><ul>' + q.draw.map(d => '<li>' + esc(d) + '</li>').join("") + '</ul>' : '') +
+      (f ? '<figure class="fig">' + fig(f) + '<figcaption>' + esc(f.cap) + '</figcaption></figure>' : '') + '</div>';
+    list.appendChild(card);
+    const ta = card.querySelector("textarea");
+    const cnt = card.querySelector("#c" + q.no);
+    ta.value = state.text[q.no] || "";
+    cnt.textContent = ta.value.replace(/\s/g, "").length + "字";
+    ta.addEventListener("input", () => {
+      state.text[q.no] = ta.value; store.set(KEY, state);
+      cnt.textContent = ta.value.replace(/\s/g, "").length + "字";
+    });
+    card.querySelector('[data-act="check"]').addEventListener("click", () => check(q, ta.value, card));
+    card.querySelector('[data-act="ans"]').addEventListener("click", e => {
+      const a = card.querySelector("#a" + q.no);
+      a.hidden = !a.hidden;
+      e.currentTarget.setAttribute("aria-expanded", String(!a.hidden));
+      e.currentTarget.textContent = a.hidden ? "解答例と図を見る" : "解答例を隠す";
+    });
+  });
+  if (!list.children.length) list.innerHTML = '<p class="card">この条件の問題はありません。</p>';
+  updateProgress();
+}
+function updateProgress() {
+  document.getElementById("progress").textContent = "クリア " + Object.values(state.clear).filter(Boolean).length + " / " + Q.length;
+}
+function check(q, text, card) {
+  const t = norm(text);
+  const res = q.kw.map(g => ({ label: g[0], hit: g.some(w => t.includes(norm(w))) }));
+  const mustMiss = q.must.filter(m => !t.includes(norm(m)));
+  const hits = res.filter(r => r.hit).length;
+  const ok = hits === res.length && !mustMiss.length;
+  const box = card.querySelector("#r" + q.no);
+  box.hidden = false;
+  box.className = "result " + (ok ? "ok" : "ng");
+  box.innerHTML = "<strong>" + (ok ? "OK：キーワードがすべて入っています。" : "あと少し：" + hits + " / " + res.length + " 個のキーワードが入っています。") + "</strong>" +
+    (mustMiss.length ? "<br>指定された言葉が入っていません：" + mustMiss.map(esc).join("、") : "") +
+    (t.length && t.length < 100 ? "<br>字数が少なめです（" + t.length + "字）。" : "") +
+    '<ul class="kw">' + res.map(r => '<li class="' + (r.hit ? "hit" : "miss") + '">' + (r.hit ? "○ " : "× ") + esc(r.label) + "</li>").join("") + "</ul>";
+  if (ok) { state.clear[q.no] = true; store.set(KEY, state); updateProgress(); }
+}
+document.querySelectorAll(".chip[data-f]").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".chip[data-f]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  render();
+}));
+document.querySelectorAll(".chip[data-r]").forEach(b => b.addEventListener("click", () => {
+  area = b.dataset.r;
+  document.querySelectorAll(".chip[data-r]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  render();
+}));
+render();
+</script>
+</body>
+</html>
