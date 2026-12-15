@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小テスト(2) 必ず覚える</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+:root {
+  --c-key: #0017C1; --c-key-hover: #00118F; --c-key-bg: #E8F1FE;
+  --c-text: #1A1A1A; --c-text-sub: #4D4D4D;
+  --c-bg: #FFFFFF; --c-bg-page: #F4F6FA; --c-bg-sub: #F2F2F2;
+  --c-border: #D8DCE3; --c-success: #197A4B; --c-success-bg: #E6F5EC;
+  --c-error: #CE0000; --c-warn-bg: #FFF7E0; --c-warn: #8A5A00; --c-focus: #FFD43D;
+  --font: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --r: 8px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--c-bg-page); color: var(--c-text); font-family: var(--font); font-size: 16px; line-height: 1.75; letter-spacing: .02em; }
+:focus-visible { outline: 4px solid var(--c-focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--c-text); border-radius: 4px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+.appbar { position: sticky; top: 0; z-index: 10; background: var(--c-key); color: #FFF; }
+.appbar .wrap { height: 60px; display: flex; align-items: center; gap: 12px; }
+.brand { font-weight: 900; font-size: 17px; white-space: nowrap; }
+.nav { display: flex; gap: 4px; }
+.nav a { color: #FFF; text-decoration: none; font-size: 14px; font-weight: 700; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); white-space: nowrap; }
+.nav a[aria-current="page"] { background: #FFF; color: var(--c-key); }
+@media (max-width: 480px) { .brand { display: none; } }
+.hero { background: var(--c-key); color: #FFF; padding: 28px 0 32px; }
+.hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.4; }
+.hero p { margin: 0; opacity: .92; }
+main { padding: 24px 0 64px; }
+.toc { background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--r); padding: 16px 20px; margin-bottom: 24px; }
+.toc h2 { margin: 0 0 8px; font-size: 17px; }
+.toc ol { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 4px; }
+.toc a { color: var(--c-key); font-weight: 700; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc .d { color: var(--c-text-sub); font-size: 14px; font-weight: 400; }
+.flow { background: var(--c-warn-bg); border: 1px solid #E8C770; border-radius: var(--r); padding: 16px 20px; margin-bottom: 24px; }
+.flow h2 { margin: 0 0 8px; font-size: 17px; color: var(--c-warn); }
+.flow ol { margin: 0; padding-left: 1.4em; }
+details.lec { background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--r); margin-bottom: 16px; scroll-margin-top: 72px; }
+details.lec > summary { list-style: none; cursor: pointer; padding: 16px 20px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+details.lec > summary::-webkit-details-marker { display: none; }
+details.lec > summary::after { content: "＋"; margin-left: auto; color: var(--c-key); font-weight: 900; }
+details.lec[open] > summary::after { content: "−"; }
+.no { font-weight: 900; color: var(--c-key); white-space: nowrap; }
+.ttl { font-weight: 700; font-size: 18px; }
+.date { font-size: 13px; color: var(--c-text-sub); }
+.tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--c-bg-sub); color: var(--c-text-sub); }
+.tag.hot { background: var(--c-error); color: #FFF; }
+.body { padding: 0 20px 20px; border-top: 1px solid var(--c-border); }
+.body h3 { font-size: 16px; color: var(--c-key); margin: 18px 0 6px; }
+.lead { margin: 14px 0 0; padding: 12px 14px; background: var(--c-key-bg); border-radius: var(--r); font-weight: 500; }
+.body ul, .body ol { margin: 0; padding-left: 1.3em; }
+.body li { margin: 2px 0; }
+.eq { margin: 6px 0; padding: 10px 14px; background: var(--c-bg-sub); border-radius: var(--r); font-family: "Noto Sans JP", sans-serif; overflow-x: auto; }
+.eq div { overflow-wrap: anywhere; }
+.eq div + div { margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 6px 0; }
+th, td { border: 1px solid var(--c-border); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--c-bg-sub); }
+.tblwrap { overflow-x: auto; }
+.words { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 !important; list-style: none; }
+.words li { font-size: 14px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--c-key); color: var(--c-key); background: #FFF; }
+.point { margin-top: 12px; padding: 12px 14px; border-left: 6px solid var(--c-error); background: #FDEEEE; border-radius: var(--r); }
+.point strong { color: var(--c-error); }
+.qlinks { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 !important; list-style: none; }
+.qlinks a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--c-key); border-radius: var(--r); color: var(--c-key); text-decoration: none; font-weight: 700; font-size: 14px; }
+.qlinks a:hover { background: var(--c-key-bg); }
+.fig { margin: 10px 0 0; background: #FFF; border: 1px solid var(--c-border); border-radius: var(--r); padding: 8px; }
+.fig svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+.fig figcaption { font-size: 13px; color: var(--c-text-sub); text-align: center; margin-top: 4px; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.note { font-size: 14px; color: var(--c-text-sub); }
+.ctrl { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.btn { min-height: 44px; padding: 0 16px; border-radius: var(--r); font: inherit; font-weight: 700; cursor: pointer; border: 1px solid var(--c-key); background: var(--c-bg); color: var(--c-key); }
+footer { color: var(--c-text-sub); font-size: 14px; padding: 24px 0 40px; border-top: 1px solid var(--c-border); }
+
+.sec { background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--r); padding: 4px 20px 20px; margin-bottom: 20px; }
+.sec h2 { font-size: 19px; margin: 16px 0 8px; display: flex; gap: 10px; align-items: baseline; }
+.sec h2 .n { color: var(--c-key); font-weight: 900; }
+.must-list { list-style: none; padding: 0 !important; margin: 0; }
+.must-list li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--c-bg-sub); }
+.must-list li:last-child { border-bottom: none; }
+.must-list input { width: 22px; height: 22px; margin-top: 3px; flex: none; accent-color: var(--c-success); }
+.must-list li.done span { color: var(--c-text-sub); }
+.kw { color: var(--c-error); font-weight: 700; }
+.tmpl { background: var(--c-key-bg); border-radius: var(--r); padding: 10px 14px; margin: 8px 0; }
+.tmpl b { color: var(--c-key); }
+.count { font-size: 14px; color: var(--c-text-sub); margin: 0 0 16px; }
+@media print { .appbar, .ctrl, .count { display: none; } .sec { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="appbar"><div class="wrap"><span class="brand">労働経済学 論述演習</span><nav class="nav"><a href="./">演習</a><a href="matome.html">各回のまとめ</a><a href="must.html" aria-current="page">必ず覚える</a></nav></div></header>
+<section class="hero"><div class="wrap">
+  <h1>小テスト(2) 必ず覚えること</h1>
+  <p>範囲は第7〜10回（労働需要・市場の均衡・政策）。去年度の小テスト(2)と今年の授業から、これだけは書けるようにしておくことをまとめました。覚えたらチェックを入れてください。</p>
+</div></section>
+<main class="wrap">
+  <p class="count" id="count"></p>
+
+  <section class="sec">
+    <h2><span class="n">0</span>出題の形（小テスト(1)と過去問から）</h2>
+    <ul class="must-list">
+      <li><input type="checkbox" data-k="f1"><span>計算はなく、<b>全問が記述＋図</b>。図がない答えは点にならないと思っておく</span></li>
+      <li><input type="checkbox" data-k="f2"><span><b>過去問がほぼそのまま出る</b>（小テスト(1)問2-1＝2021年度期末 問1）。去年度の小テスト(2)の3問は必ず書けるように</span></li>
+      <li><input type="checkbox" data-k="f3"><span>資料の例の<b>逆向き</b>（価格↑ → 価格↓）と、「<b>問題にならない／望ましいのはどんな場合か</b>」という条件の問題が出る</span></li>
+      <li><input type="checkbox" data-k="f4"><span>授業の<b>演習問題</b>が形を変えて出る（小テスト(1)では4問中3問）</span></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">1</span>去年度の小テスト(2)の結論（最優先）</h2>
+    <ul class="must-list">
+      <li><input type="checkbox" data-k="p1"><span><b>最低賃金 vs 補助金 → 補助金の方が望ましい。</b>最低賃金は雇用が L₁ に減って<span class="kw">失業（超過供給 L₂ − L₁）</span>が出て、労働者余剰の増減は<span class="kw">わからない</span>。補助金は<span class="kw">賃金↑・雇用↑</span>で失業なし、労働者余剰も生産者余剰も<span class="kw">確実に増える</span>。どちらも総余剰は死重荷の分減る（補助金は財源の税負担がある）</span></li>
+      <li><input type="checkbox" data-k="p2"><span><b>給与税はどちらから取っても同じ。</b>労働者から → <span class="kw">L_S が t だけ上</span>／企業から → <span class="kw">L_D が t だけ下</span>。どちらも雇用 L₁*、企業の支払い w₁*、手取り w₁* − t、税収、死重荷が同じ。負担の割合は<span class="kw">曲線の傾き</span>で決まる</span></li>
+      <li><input type="checkbox" data-k="p3"><span><b>インフレの後に賃金が下がった。</b>物価↑ → 実質的な非労働所得 <span class="kw">M/p ↓</span> → <span class="kw">所得効果</span>で人々がもっと働く → <span class="kw">L_S が右シフト</span> → 賃金↓・雇用↑（第4回＋第9回の組み合わせ）</span></li>
+    </ul>
+    <ul class="qlinks" style="margin-top:10px"><li><a href="./#q27">問27で練習</a></li><li><a href="./#q28">問28で練習</a></li><li><a href="./#q29">問29で練習</a></li></ul>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">2</span>何が起きたら、どの曲線がどう動くか</h2>
+    <div class="tblwrap"><table>
+      <tr><th>出来事</th><th>動くもの</th><th>結果</th></tr>
+      <tr><td>生産物の価格↓（短期・賃金一定）</td><td>MR_L = pMP_L が下へ</td><td>雇用↓。大きく下がると操業停止</td></tr>
+      <tr><td>賃金↑（短期）</td><td>MR_L 曲線に沿って動く</td><td>雇用↓。操業停止点を超えると生産しない</td></tr>
+      <tr><td>賃金↑（長期）</td><td>代替効果＋規模効果</td><td><b>労働は必ず↓</b>、資本はわからない</td></tr>
+      <tr><td>生産物の価格↓（長期）</td><td><b>規模効果だけ</b>（w/r 不変）</td><td>長期の労働需要曲線が<b>左へ</b>、資本も↓</td></tr>
+      <tr><td>レンタルコスト r↓</td><td>代替効果で労働↓、規模効果で労働↑</td><td>労働需要は<b>わからない</b></td></tr>
+      <tr><td>生産物の価格・需要↓（市場）</td><td>L_D が左へ</td><td>賃金↓・雇用↓、両方の余剰↓</td></tr>
+      <tr><td>外国人労働者の流入</td><td>L_S が右へ</td><td>賃金↓・雇用↑、総余剰↑、<b>国内労働者の余剰↓</b></td></tr>
+      <tr><td>賃金が均衡より高いまま</td><td>―</td><td><b>超過供給＝失業</b>、雇用は需要量、△CDE 分の損失</td></tr>
+      <tr><td>賃金が均衡より低いまま</td><td>―</td><td><b>超過需要＝人手不足</b>、雇用は供給量</td></tr>
+      <tr><td>所得税（労働者が納税）</td><td>L_S が t 上へ</td><td>賃金↑・雇用↓、両方の余剰↓、税収、死重荷</td></tr>
+      <tr><td>補助金 g（企業へ）</td><td>L_D が g 上へ</td><td>賃金↑・雇用↑、両方の余剰↑、支出、死重荷</td></tr>
+      <tr><td>最低賃金 w_m（> w*）</td><td>―</td><td>雇用 L₁・失業 L₂ − L₁、生産者↓、労働者は<b>わからない</b></td></tr>
+    </table></div>
+    <ul class="must-list" style="margin-top:8px">
+      <li><input type="checkbox" data-k="t1"><span>上の表を見ないで、出来事から「動く曲線 → 結果」が言える</span></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">3</span>覚える式と理由</h2>
+    <ul class="must-list">
+      <li><input type="checkbox" data-k="e1"><span><b>pMP_L = w</b>（限界収入 = 限界費用）。pMP_L &gt; w なら雇用を増やすと利潤↑、&lt; なら減らすと利潤↑</span></li>
+      <li><input type="checkbox" data-k="e2"><span><b>w &gt; AR_L（= py/L）なら生産しない</b>（wL &gt; py で赤字）。<b>操業停止点</b>＝MR_L と AR_L の交点。短期の労働需要曲線＝操業停止点より下の MR_L</span></li>
+      <li><input type="checkbox" data-k="e3"><span><b>MP_L / MP_K = w / r</b>（費用最小化：等生産量曲線と等費用線の接点）。pMP_L = w、pMP_K = r を割ると出てくる</span></li>
+      <li><input type="checkbox" data-k="e4"><span><b>代替効果</b>＝同じ生産量で割高な方を減らす／<b>規模効果</b>＝限界費用の変化で生産量が変わり、労働も資本も同じ向きに動く</span></li>
+      <li><input type="checkbox" data-k="e5"><span><b>長期の労働需要曲線は短期より緩やか</b>（代替効果と規模効果の両方で労働が減るので、賃金に大きく反応する）</span></li>
+      <li><input type="checkbox" data-k="e6"><span>労働需要曲線 <b>w = pMP_L</b>（右下がり）、労働供給曲線 <b>w = p_c MRS</b>（右上がり）。<b>生産者余剰</b>＝需要曲線と賃金の間、<b>労働者余剰</b>＝賃金と供給曲線の間</span></li>
+      <li><input type="checkbox" data-k="e7"><span>均衡で<b>総余剰が最大</b>。均衡以外の賃金・雇用では<b>死重荷</b>だけ総余剰が減る。政策があるときは<b>総余剰＝生産者＋労働者＋政府の収支</b></span></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">4</span>第10回の余剰の表（記号ごと）</h2>
+    <div class="tblwrap"><table>
+      <tr><th></th><th>生産者</th><th>労働者</th><th>政府</th><th>総余剰の減少</th></tr>
+      <tr><td>所得税</td><td>△AE₀B → △AE₁C（減）</td><td>△BE₀O → △FGO（減）</td><td>＋□CE₁GF</td><td>△E₁E₀G</td></tr>
+      <tr><td>補助金</td><td>△AE₀B → △DE₁C（増）</td><td>△BE₀O → △CE₁O（増）</td><td>−□DE₁GA</td><td>△E₁GE₀</td></tr>
+      <tr><td>最低賃金</td><td>△AEB → △ACF（減）</td><td>△BEO → □FCDO（？）</td><td>―</td><td>△CED</td></tr>
+    </table></div>
+    <ul class="must-list" style="margin-top:8px">
+      <li><input type="checkbox" data-k="s1"><span>3つの図を何も見ずに描いて、余剰の場所を塗り分けられる</span></li>
+      <li><input type="checkbox" data-k="s2"><span>最低賃金で労働者余剰が「わからない」理由：雇用される人は w_m − w* だけ得をするが、雇用が L* → L₁ に減る分の余剰を失う。どちらが大きいかは<b>最低賃金の水準</b>による</span></li>
+      <li><input type="checkbox" data-k="s3"><span>「ただし」の条件：最低賃金は<b>賃金が均衡より低いとき</b>は望ましい。所得税は<b>税収で死重荷を上回る利益を生む政策</b>ができれば望ましい。補助金は<b>財源の負担</b>を考える</span></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">5</span>必ず描ける図</h2>
+    <p class="note">軸（縦 w・横 L）→ 変化前の線 → 変化後の線 → 点の移動 → 余剰の塗り分け、の順で描く。</p>
+    <div class="figs">
+      <figure class="fig" data-fig="minw"></figure>
+      <figure class="fig" data-fig="subsidy"></figure>
+      <figure class="fig" data-fig="tax"></figure>
+      <figure class="fig" data-fig="inflS"></figure>
+      <figure class="fig" data-fig="shortrun"></figure>
+      <figure class="fig" data-fig="iso"></figure>
+      <figure class="fig" data-fig="lrsr"></figure>
+      <figure class="fig" data-fig="dshift"></figure>
+      <figure class="fig" data-fig="immig"></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">6</span>答案の書き出しの型</h2>
+    <div class="tmpl"><b>曲線が動く問題：</b>「〇〇によって（理由）、労働需要（供給）曲線が L から L′ へ（右・左・上・下）にシフトする。均衡点は E₀ から E₁ に移り、賃金率は〜、雇用量は〜する。」</div>
+    <div class="tmpl"><b>余剰の問題：</b>「生産者余剰は △〜 から △〜 に（増減）し、労働者余剰は △〜 から △〜 に（増減）する。政府の（税収・支出）は □〜 である。総余剰は △〜 の分だけ小さくなる（死重荷）。」</div>
+    <div class="tmpl"><b>どちらが望ましいか：</b>「どちらも総余剰を減らすが、〇〇は〜（失業・負担など）、△△は〜。したがって（基準）という点では△△の方が望ましい。」と、<b>何を基準に比べたか</b>を書く</div>
+    <div class="tmpl"><b>長期の問題：</b>「w/r が（変わる・変わらない）ので代替効果は（働く・生じない）。生産量が（増え・減り）規模効果で〜。したがって労働需要は〜。」</div>
+  </section>
+
+  <div class="ctrl"><button class="btn" id="reset">チェックをすべて外す</button></div>
+</main>
+<footer><div class="wrap">個人の復習用にまとめたもので、授業の公式な資料ではありません。チェックはこのブラウザにだけ保存されます。</div></footer>
+<script src="figs.js"></script>
+<script>
+document.querySelectorAll("figure[data-fig]").forEach(el => {
+  const f = FIG[el.dataset.fig]; if (!f) return;
+  const cap = document.createElement("figcaption"); cap.textContent = f.cap;
+  el.innerHTML = fig(f); el.appendChild(cap);
+});
+const KEY = "rodo-keizai-must-v1";
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const boxes = [...document.querySelectorAll(".must-list input")];
+function upd() {
+  boxes.forEach(b => b.closest("li").classList.toggle("done", b.checked));
+  document.getElementById("count").textContent = "覚えた：" + boxes.filter(b => b.checked).length + " / " + boxes.length;
+}
+boxes.forEach(b => {
+  b.checked = !!st[b.dataset.k];
+  b.addEventListener("change", () => { st[b.dataset.k] = b.checked; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} upd(); });
+});
+document.getElementById("reset").addEventListener("click", () => { st = {}; boxes.forEach(b => b.checked = false); try { localStorage.setItem(KEY, "{}"); } catch (e) {} upd(); });
+upd();
+</script>
+</body>
+</html>
